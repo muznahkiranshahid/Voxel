@@ -1,0 +1,223 @@
+@using voxel.Models
+@using voxel.Services
+@inject ProteinAnalysisService AnalysisService
+@inject VaccineStateService StateService
+
+<div class="glass-panel">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+        <div>
+            <h2 style="font-weight: 800; font-size: 1.5rem; margin: 0; color: #0f172a;">
+                🧬 Module 1: Protein & FASTA Sequence Analysis
+            </h2>
+            <p style="color: #64748b; font-size: 0.9rem; margin-top: 4px;">
+                Analyze FASTA protein sequences for protective antigenicity, toxicity, immunogenicity, allergenicity, and physicochemical profile.
+            </p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button class="btn-glass-secondary" @onclick="LoadSampleSars">SARS-CoV-2 Spike</button>
+            <button class="btn-glass-secondary" @onclick="LoadSampleInsulin">Human Insulin</button>
+            <button class="btn-glass-secondary" @onclick="LoadSampleHepB">Hepatitis B HBsAg</button>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;">
+        <div>
+            <label style="font-weight: 700; font-size: 0.9rem; display: block; margin-bottom: 6px;">Protein Sequence / FASTA Input:</label>
+            <textarea @bind="sequenceInput" class="glass-textarea" placeholder="Paste FASTA header and sequence e.g., &#10;>sp|P01308|INS_HUMAN Insulin&#10;MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTR..."></textarea>
+        </div>
+        <div>
+            <label style="font-weight: 700; font-size: 0.9rem; display: block; margin-bottom: 6px;">Upload FASTA / Sequence File:</label>
+            <div class="dropzone-glass" style="padding: 20px 10px;">
+                <InputFile OnChange="HandleFileUpload" accept=".fasta,.fa,.txt,.seq" style="display: none;" id="fastaUploadInput" />
+                <label for="fastaUploadInput" style="cursor: pointer; display: block;">
+                    <div style="font-size: 2rem; margin-bottom: 5px;">📁</div>
+                    <div style="font-weight: 700; font-size: 0.9rem; color: #7c3aed;">Click to Browse File</div>
+                    <div style="font-size: 0.78rem; color: #64748b; margin-top: 4px;">Supports .fasta, .fa, .txt</div>
+                </label>
+            </div>
+            @if (!string.IsNullOrEmpty(uploadedFileName))
+            {
+                <div style="font-size: 0.8rem; color: #047857; margin-top: 6px; font-weight: 600;">
+                    ✓ Loaded: @uploadedFileName
+                </div>
+            }
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: center;">
+        <button class="btn-glass-primary" @onclick="RunAnalysis" disabled="@isAnalyzing">
+            @(isAnalyzing ? "Processing Bio-AI Analysis..." : "🚀 Run Comprehensive Sequence Analysis")
+        </button>
+        @if (StateService.AnalysisResult != null)
+        {
+            <button class="btn-glass-secondary" style="border-color: #8b5cf6; color: #7c3aed;" @onclick="GoToPage2">
+                Proceed to Epitope Generation ➔
+            </button>
+        }
+    </div>
+</div>
+
+@if (StateService.AnalysisResult != null)
+{
+    var res = StateService.AnalysisResult;
+    <div class="glass-panel">
+        <h3 style="font-weight: 800; font-size: 1.25rem; margin-bottom: 15px; color: #0f172a; display: flex; align-items: center; justify-content: space-between;">
+            <span>📊 Immunological & Toxicological Evaluation</span>
+            <span style="font-size: 0.85rem; font-weight: 600; color: #64748b;">Header: @res.Header</span>
+        </h3>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Antigenicity (VaxiJen)</div>
+                <div class="metric-value" style="color: #047857;">@res.AntigenicityScore.ToString("F2")</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass @(res.AntigenicityScore >= 0.40 ? "badge-antigen" : "badge-nonantigen")">
+                        @res.AntigenicityStatus
+                    </span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Toxicity Score</div>
+                <div class="metric-value" style="color: @(res.ToxicityScore > 0.45 ? "#b91c1c" : "#0369a1");">@res.ToxicityScore.ToString("F2")</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass @(res.ToxicityScore > 0.45 ? "badge-toxic" : "badge-nontoxic")">
+                        @res.ToxicityStatus
+                    </span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Immunogenicity</div>
+                <div class="metric-value" style="color: #6d28d9;">@res.ImmunogenicityScore.ToString("F2")</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-immunogenic">
+                        @res.ImmunogenicityStatus
+                    </span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Allergenicity</div>
+                <div class="metric-value" style="color: @(res.AllergenicityScore >= 0.55 ? "#b45309" : "#475569");">@res.AllergenicityScore.ToString("F2")</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass @(res.AllergenicityScore >= 0.55 ? "badge-allergen" : "badge-nonantigen")">
+                        @res.AllergenicityStatus
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <h4 style="font-weight: 700; font-size: 1.05rem; margin-top: 25px; margin-bottom: 12px; color: #334155;">
+            🧪 Physicochemical Parameters (ProtParam Standard)
+        </h4>
+
+        <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <div class="metric-card">
+                <div class="metric-title">Sequence Length</div>
+                <div class="metric-value" style="font-size: 1.2rem;">@res.Properties.Length aa</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Molecular Weight</div>
+                <div class="metric-value" style="font-size: 1.2rem;">@res.Properties.MolecularWeightKDa kDa</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Isoelectric Point (pI)</div>
+                <div class="metric-value" style="font-size: 1.2rem;">@res.Properties.IsoelectricPoint</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Instability Index</div>
+                <div class="metric-value" style="font-size: 1.2rem;">@res.Properties.InstabilityIndex</div>
+                <div style="font-size: 0.75rem; color: #64748b;">@res.Properties.InstabilityStatus</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Aliphatic Index</div>
+                <div class="metric-value" style="font-size: 1.2rem;">@res.Properties.AliphaticIndex</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">GRAVY Hydropathicity</div>
+                <div class="metric-value" style="font-size: 1.2rem;">@res.Properties.GRAVY</div>
+            </div>
+        </div>
+
+        <h4 style="font-weight: 700; font-size: 1.05rem; margin-top: 25px; margin-bottom: 12px; color: #334155;">
+            🧬 Cleaned FASTA Sequence String
+        </h4>
+        <div style="background: rgba(248, 250, 252, 0.9); border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; word-break: break-all; max-height: 140px; overflow-y: auto;">
+            @res.RawSequence
+        </div>
+    </div>
+}
+
+@code {
+    private string sequenceInput = string.Empty;
+    private string uploadedFileName = string.Empty;
+    private bool isAnalyzing = false;
+
+    protected override void OnInitialized()
+    {
+        if (StateService.CurrentInput != null && !string.IsNullOrEmpty(StateService.CurrentInput.Sequence))
+        {
+            sequenceInput = StateService.CurrentInput.Sequence;
+            if (StateService.AnalysisResult == null)
+            {
+                RunAnalysis();
+            }
+        }
+    }
+
+    private void RunAnalysis()
+    {
+        if (string.IsNullOrWhiteSpace(sequenceInput)) return;
+
+        isAnalyzing = true;
+        string header = "User Sequence";
+        if (sequenceInput.Trim().StartsWith(">"))
+        {
+            var firstLine = sequenceInput.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).First();
+            header = firstLine.TrimStart('>').Trim();
+        }
+
+        var result = AnalysisService.Analyze(sequenceInput, header);
+        StateService.CurrentInput.Sequence = sequenceInput;
+        StateService.CurrentInput.Header = header;
+        StateService.SetAnalysisResult(result);
+        isAnalyzing = false;
+    }
+
+    private async Task HandleFileUpload(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file != null)
+        {
+            uploadedFileName = file.Name;
+            using var stream = file.OpenReadStream(maxAllowedSize: 2 * 1024 * 1024);
+            using var reader = new StreamReader(stream);
+            sequenceInput = await reader.ReadToEndAsync();
+            RunAnalysis();
+        }
+    }
+
+    private void LoadSampleSars()
+    {
+        sequenceInput = ">sp|P0DTC2|SPIKE_SARS2 Spike Glycoprotein\nVNLTTRTQLPPAYTNSFTRGVYYPDKVFRSSVLHSTQDLFLPFFSNVTWFHAIHVSGTNGTKRFDNPVLPFNDGVYFASTEKSNIIRGWIFGTTLDSKTQSLLIVNNATNVVIKVCEFQFCNDPFLGVYYHKNNKSWMESEFRVYSSANNCTFEYVSQPFLMDLEGKQGNFKNLREFVFKNIDGYFKIYSKHTPINLVRDLPQGFSALEPLVDLPIGINITRFQTLLALHRSYLTPGDSSSGWTAGAAAYYVGYLQPRTFLLKYNENGTITDAVDCALDPLSETKCTLKSFTVEKGIYQTSNFRVQPTESIVRFPNITNLCPFGEVFNATRFASVYAWNRKRISNCVADYSVLYNSASFSTFKCYGVSPTKLNDLCFTNVYADSFVIRGDEVRQIAPGQTGKIADYNYKLPDDFTGCVIAWNSNNLDSKVGGNYNYLYRLFRKSNLKPFERDISTEIYQAGSTPCNGVEGFNCYFPLQSYGFQPTNGVGYQPYRVVVLSFELLHAPATVCGPKKSTNLVKNKCVNFNFNGLTGTGVLTESNKKFLPFQQFGRDIADTTDAVRDPQTLEILDITPCSFGGVSVITPGTNTSNQVAVLYQDVNCTEVPVAIHADQLTPTWRVYSTGSNVFQTRAGCLIGAEHVNNSYECDIPIGAGICASYQTQTNSPRRAR";
+        RunAnalysis();
+    }
+
+    private void LoadSampleInsulin()
+    {
+        sequenceInput = ">sp|P01308|INS_HUMAN Insulin precursor\nMALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAEDLQVGQVELGGGPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN";
+        RunAnalysis();
+    }
+
+    private void LoadSampleHepB()
+    {
+        sequenceInput = ">sp|P03146|HBSAG_HEPB Hepatitis B surface antigen\nMENITSGFLGPLLVLQAGFFLLTRILTIPQSLDSWWTSLNFLGGAPTCPGQNSQSPTSNHSPTSCPPTCPGYRWMCLRRFIIFLFILLLCLIFLLVLLDYQGMLPVCPLIPGSSTTSTGPCKTCTTPAQGNSMFPSCCCTKPTDGNCTCIPIPSSWAFAKYLWEWASVRFSWLSLLVPFVQWFVGLSPTVWLSVIWMMWYWGPSLYSILSPFLPLLPIFFCLWVYI";
+        RunAnalysis();
+    }
+
+    private void GoToPage2()
+    {
+        StateService.SetActiveTab(2);
+    }
+}

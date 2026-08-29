@@ -1,0 +1,199 @@
+@using voxel.Models
+@using voxel.Services
+@inject EpitopePredictionService EpitopeService
+@inject VaccineStateService StateService
+
+<div class="glass-panel">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+        <div>
+            <h2 style="font-weight: 800; font-size: 1.5rem; margin: 0; color: #0f172a;">
+                🔬 Module 2: Epitope Generation Pipeline
+            </h2>
+            <p style="color: #64748b; font-size: 0.9rem; margin-top: 4px;">
+                Extract high-affinity Cytotoxic T-Lymphocyte (CTL), Helper T-Lymphocyte (HTL), and Linear B-Cell epitopes using sliding-window bio-prediction algorithms.
+            </p>
+        </div>
+        <div>
+            <span style="font-size: 0.85rem; font-weight: 700; background: rgba(124, 58, 237, 0.15); color: #7c3aed; padding: 6px 14px; border-radius: 20px;">
+                Sequence Length: @(StateService.CurrentInput?.Sequence?.Length ?? 0) aa
+            </span>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div>
+            <label style="font-weight: 700; font-size: 0.88rem; display: block; margin-bottom: 6px;">Epitope Type:</label>
+            <select class="glass-select" @bind="selectedType">
+                <option value="CTL">MHC-I (CTL Epitopes)</option>
+                <option value="HTL">MHC-II (HTL Epitopes)</option>
+                <option value="B-Cell">Linear B-Cell Epitopes</option>
+            </select>
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.88rem; display: block; margin-bottom: 6px;">Peptide Length (Window):</label>
+            <select class="glass-select" @bind="windowSize">
+                <option value="8">8-mer</option>
+                <option value="9">9-mer (Default CTL)</option>
+                <option value="10">10-mer</option>
+                <option value="11">11-mer</option>
+                <option value="15">15-mer (Default HTL)</option>
+                <option value="18">18-mer</option>
+            </select>
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.88rem; display: block; margin-bottom: 6px;">IC50 Affinity Cutoff (nM): @ic50Cutoff</label>
+            <input type="range" min="50" max="1000" step="50" class="form-range" @bind="ic50Cutoff" @bind:event="oninput" style="accent-color: #7c3aed; margin-top: 8px; width: 100%;" />
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: center;">
+        <button class="btn-glass-primary" @onclick="GenerateEpitopes" disabled="@isGenerating">
+            @(isGenerating ? "Running Epitope Sliding Window..." : "⚡ Generate & Predict Epitopes")
+        </button>
+        @if (StateService.GeneratedEpitopes.Any())
+        {
+            <button class="btn-glass-secondary" style="border-color: #8b5cf6; color: #7c3aed;" @onclick="GoToPage3">
+                Send to MHC Filter & Pivot Table ➔
+            </button>
+        }
+    </div>
+</div>
+
+@if (StateService.GeneratedEpitopes != null && StateService.GeneratedEpitopes.Any())
+{
+    var epitopes = StateService.GeneratedEpitopes;
+    int selectedCount = epitopes.Count(e => e.IsSelected);
+
+    <div class="glass-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+            <div>
+                <h3 style="font-weight: 800; font-size: 1.2rem; margin: 0; color: #0f172a;">
+                    🧬 Generated Epitopes Candidates (@epitopes.Count Total)
+                </h3>
+                <div style="font-size: 0.85rem; color: #64748b; margin-top: 2px;">
+                    Selected for Vaccine Construction: <strong style="color: #7c3aed;">@selectedCount Candidates</strong>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+                <button class="btn-glass-secondary" style="padding: 6px 12px; font-size: 0.82rem;" @onclick="SelectAll">Select All</button>
+                <button class="btn-glass-secondary" style="padding: 6px 12px; font-size: 0.82rem;" @onclick="DeselectAll">Clear Selection</button>
+                <button class="btn-glass-secondary" style="padding: 6px 12px; font-size: 0.82rem;" @onclick="SelectTopCandidates">Auto-Select Top Candidates</button>
+            </div>
+        </div>
+
+        <div class="glass-table-wrapper">
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px; text-align: center;">Select</th>
+                        <th>Position</th>
+                        <th>Peptide Sequence</th>
+                        <th>Type</th>
+                        <th>Target Allele</th>
+                        <th>IC50 (nM)</th>
+                        <th>Antigenicity</th>
+                        <th>Toxicity</th>
+                        <th>Immunogenicity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ep in epitopes)
+                    {
+                        <tr style="background: @(ep.IsSelected ? "rgba(237, 233, 254, 0.4)" : "transparent");">
+                            <td style="text-align: center;">
+                                <input type="checkbox" @bind="ep.IsSelected" style="accent-color: #7c3aed; width: 16px; height: 16px; cursor: pointer;" />
+                            </td>
+                            <td style="font-size: 0.85rem; color: #64748b; font-weight: 600;">@ep.Start - @ep.End</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0f172a; font-size: 0.92rem;">
+                                @ep.Sequence
+                            </td>
+                            <td>
+                                <span class="badge-glass" style="background: rgba(2, 132, 199, 0.12); color: #0284c7; border: 1px solid rgba(2, 132, 199, 0.3);">
+                                    @ep.EpitopeType
+                                </span>
+                            </td>
+                            <td style="font-size: 0.85rem; font-weight: 600; color: #475569;">@ep.TargetAllele</td>
+                            <td>
+                                <span style="font-weight: 700; color: @(ep.IC50 < 100 ? "#047857" : (ep.IC50 < 500 ? "#0284c7" : "#b45309"));">
+                                    @ep.IC50 nM
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge-glass @(ep.AntigenicityScore >= 0.40 ? "badge-antigen" : "badge-nonantigen")">
+                                    @ep.AntigenicityScore.ToString("F2")
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge-glass @(ep.ToxicityStatus == "Non-Toxic" ? "badge-nontoxic" : "badge-toxic")">
+                                    @ep.ToxicityStatus
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge-glass badge-immunogenic">
+                                    @ep.ImmunogenicityScore.ToString("F2")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@code {
+    private string selectedType = "CTL";
+    private int windowSize = 9;
+    private double ic50Cutoff = 500.0;
+    private bool isGenerating = false;
+
+    protected override void OnInitialized()
+    {
+        if (StateService.CurrentInput != null && !string.IsNullOrEmpty(StateService.CurrentInput.Sequence))
+        {
+            if (!StateService.GeneratedEpitopes.Any())
+            {
+                GenerateEpitopes();
+            }
+        }
+    }
+
+    private void GenerateEpitopes()
+    {
+        if (StateService.CurrentInput == null || string.IsNullOrWhiteSpace(StateService.CurrentInput.Sequence)) return;
+
+        isGenerating = true;
+        var epitopes = EpitopeService.GenerateEpitopes(StateService.CurrentInput.Sequence, selectedType, windowSize, ic50Cutoff);
+        StateService.SetGeneratedEpitopes(epitopes);
+        isGenerating = false;
+    }
+
+    private void SelectAll()
+    {
+        foreach (var ep in StateService.GeneratedEpitopes) ep.IsSelected = true;
+        StateService.SetGeneratedEpitopes(StateService.GeneratedEpitopes);
+    }
+
+    private void DeselectAll()
+    {
+        foreach (var ep in StateService.GeneratedEpitopes) ep.IsSelected = false;
+        StateService.SetGeneratedEpitopes(StateService.GeneratedEpitopes);
+    }
+
+    private void SelectTopCandidates()
+    {
+        foreach (var ep in StateService.GeneratedEpitopes)
+        {
+            ep.IsSelected = ep.AntigenicityScore >= 0.40 && ep.ToxicityStatus == "Non-Toxic" && ep.IC50 < 400.0;
+        }
+        StateService.SetGeneratedEpitopes(StateService.GeneratedEpitopes);
+    }
+
+    private void GoToPage3()
+    {
+        StateService.SetActiveTab(3);
+    }
+}

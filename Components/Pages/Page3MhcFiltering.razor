@@ -1,0 +1,288 @@
+@using voxel.Models
+@using voxel.Services
+@inject MhcFilteringService FilteringService
+@inject VaccineStateService StateService
+@inject IJSRuntime JS
+
+<div class="glass-panel">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+        <div>
+            <h2 style="font-weight: 800; font-size: 1.5rem; margin: 0; color: #0f172a;">
+                📊 Module 3: MHC File Filtering & Excel-Style Pivot Filter
+            </h2>
+            <p style="color: #64748b; font-size: 0.9rem; margin-top: 4px;">
+                Upload custom MHC-I / MHC-II datasets or import generated epitopes. Apply multi-dimensional threshold filters and pivot group summaries like Excel.
+            </p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <button class="btn-glass-secondary" style="border-color: #8b5cf6; color: #7c3aed;" @onclick="ImportFromPage2">
+                🔄 Sync Epitopes from Page 2 (@StateService.GeneratedEpitopes.Count Epitopes)
+            </button>
+        </div>
+    </div>
+
+    <!-- File Upload Section -->
+    <div style="background: rgba(255, 255, 255, 0.6); border: 1.5px dashed #a855f7; border-radius: 14px; padding: 16px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+                <strong style="color: #6d28d9; font-size: 0.95rem;">📁 Upload Custom MHC 1 or MHC 2 Prediction File:</strong>
+                <div style="font-size: 0.8rem; color: #64748b;">Supports CSV, TSV, FASTA, or tabular output files from IEDB / NetMHCpan</div>
+            </div>
+            <div>
+                <InputFile OnChange="HandleMhcFileUpload" accept=".csv,.tsv,.txt,.fasta" id="mhcFileInput" style="display: none;" />
+                <label for="mhcFileInput" class="btn-glass-secondary" style="cursor: pointer; background: #ffffff; border-color: #7c3aed; color: #7c3aed;">
+                    Upload MHC File
+                </label>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(uploadedFileName))
+        {
+            <div style="font-size: 0.82rem; color: #047857; font-weight: 700; margin-top: 8px;">
+                ✓ File Loaded: @uploadedFileName (@rawDatasetCount items parsed)
+            </div>
+        }
+    </div>
+
+    <!-- Filter Sliders & Controls -->
+    <h4 style="font-weight: 700; font-size: 1rem; color: #334155; margin-bottom: 12px;">
+        ⚙️ Multi-Parameter Filtering Controls
+    </h4>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block;">Max IC50 Affinity: @filterRequest.MaxIC50 nM</label>
+            <input type="range" min="20" max="1000" step="20" class="form-range" @bind="filterRequest.MaxIC50" @bind:event="oninput" @bind:after="ApplyFilter" style="accent-color: #7c3aed; width: 100%;" />
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block;">Min Antigenicity: @filterRequest.MinAntigenicity.ToString("F2")</label>
+            <input type="range" min="0.10" max="0.90" step="0.05" class="form-range" @bind="filterRequest.MinAntigenicity" @bind:event="oninput" @bind:after="ApplyFilter" style="accent-color: #0284c7; width: 100%;" />
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block;">Min Immunogenicity: @filterRequest.MinImmunogenicity.ToString("F2")</label>
+            <input type="range" min="0.00" max="0.80" step="0.05" class="form-range" @bind="filterRequest.MinImmunogenicity" @bind:event="oninput" @bind:after="ApplyFilter" style="accent-color: #8b5cf6; width: 100%;" />
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+            <label style="font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" @bind="filterRequest.OnlyNonToxic" @bind:after="ApplyFilter" style="accent-color: #7c3aed; width: 18px; height: 18px;" />
+                Require Non-Toxic Only
+            </label>
+        </div>
+    </div>
+
+    <!-- Mode Switch: Flat View vs Excel Pivot View -->
+    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(203, 213, 225, 0.6); padding-top: 16px;">
+        <div style="display: flex; gap: 8px;">
+            <button class="btn-glass-secondary @(viewMode == "Pivot" ? "active" : "")" style="@(viewMode == "Pivot" ? "background: #7c3aed; color: white;" : "")" @onclick='() => SetViewMode("Pivot")'>
+                📊 Excel Pivot Filter View
+            </button>
+            <button class="btn-glass-secondary @(viewMode == "Flat" ? "active" : "")" style="@(viewMode == "Flat" ? "background: #7c3aed; color: white;" : "")" @onclick='() => SetViewMode("Flat")'>
+                📋 Filtered Flat Table (@filteredEpitopes.Count)
+            </button>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <button class="btn-glass-secondary" @onclick="ExportCsv">
+                📥 Export Filtered CSV
+            </button>
+            <button class="btn-glass-primary" @onclick="SendToVaccineBuilder">
+                Proceed to Vaccine Construct Builder ➔
+            </button>
+        </div>
+    </div>
+</div>
+
+@if (viewMode == "Pivot")
+{
+    <div class="glass-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="font-weight: 800; font-size: 1.2rem; margin: 0; color: #0f172a;">
+                📈 Dynamic Excel-Style Pivot Filter Summary
+            </h3>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <label style="font-size: 0.85rem; font-weight: 700; color: #475569;">Pivot Group By:</label>
+                <select class="glass-select" style="width: auto; padding: 6px 12px; font-size: 0.85rem;" @bind="groupByField" @bind:after="UpdatePivot">
+                    <option value="Allele">HLA Allele Target</option>
+                    <option value="Type">Epitope Category (CTL/HTL/B-Cell)</option>
+                    <option value="Toxicity">Toxicity Profile</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="glass-table-wrapper">
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th>Group Key (@groupByField)</th>
+                        <th>Total Epitopes Count</th>
+                        <th>Average IC50 (nM)</th>
+                        <th>High Antigenic Count (≥ 0.40)</th>
+                        <th>Non-Toxic Count</th>
+                        <th>High Immunogenicity Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in pivotSummaries)
+                    {
+                        <tr>
+                            <td style="font-weight: 800; color: #0f172a;">@row.GroupKey</td>
+                            <td><span style="font-weight: 700; color: #7c3aed;">@row.TotalCount</span></td>
+                            <td style="font-weight: 600; color: #0284c7;">@row.AverageIC50.ToString("F1") nM</td>
+                            <td><span class="badge-glass badge-antigen">@row.HighAntigenicCount</span></td>
+                            <td><span class="badge-glass badge-nontoxic">@row.NonToxicCount</span></td>
+                            <td><span class="badge-glass badge-immunogenic">@row.HighImmunogenicCount</span></td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr style="background: rgba(237, 233, 254, 0.8); font-weight: 800; color: #0f172a;">
+                        <td>TOTAL PIVOT SUMMARY</td>
+                        <td style="color: #7c3aed;">@pivotSummaries.Sum(p => p.TotalCount)</td>
+                        <td style="color: #0284c7;">@(pivotSummaries.Any() ? Math.Round(pivotSummaries.Average(p => p.AverageIC50), 1) : 0) nM</td>
+                        <td>@pivotSummaries.Sum(p => p.HighAntigenicCount)</td>
+                        <td>@pivotSummaries.Sum(p => p.NonToxicCount)</td>
+                        <td>@pivotSummaries.Sum(p => p.HighImmunogenicCount)</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="glass-panel">
+        <h3 style="font-weight: 800; font-size: 1.2rem; margin-bottom: 15px; color: #0f172a;">
+            📋 Filtered Epitopes List (@filteredEpitopes.Count Epitopes Retained)
+        </h3>
+
+        <div class="glass-table-wrapper">
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th>Position</th>
+                        <th>Sequence</th>
+                        <th>Type</th>
+                        <th>Target Allele</th>
+                        <th>IC50 (nM)</th>
+                        <th>Antigenicity</th>
+                        <th>Toxicity</th>
+                        <th>Immunogenicity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ep in filteredEpitopes)
+                    {
+                        <tr>
+                            <td style="font-size: 0.85rem; color: #64748b; font-weight: 600;">@ep.Start - @ep.End</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0f172a;">@ep.Sequence</td>
+                            <td><span class="badge-glass" style="background: rgba(2, 132, 199, 0.12); color: #0284c7; border: 1px solid rgba(2, 132, 199, 0.3);">@ep.EpitopeType</span></td>
+                            <td style="font-weight: 600; color: #475569;">@ep.TargetAllele</td>
+                            <td style="font-weight: 700; color: #047857;">@ep.IC50 nM</td>
+                            <td><span class="badge-glass badge-antigen">@ep.AntigenicityScore.ToString("F2")</span></td>
+                            <td><span class="badge-glass badge-nontoxic">@ep.ToxicityStatus</span></td>
+                            <td><span class="badge-glass badge-immunogenic">@ep.ImmunogenicityScore.ToString("F2")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@code {
+    private MhcFilterRequest filterRequest = new();
+    private List<EpitopePrediction> currentDataset = new();
+    private List<EpitopePrediction> filteredEpitopes = new();
+    private List<PivotSummaryItem> pivotSummaries = new();
+    private string uploadedFileName = string.Empty;
+    private int rawDatasetCount = 0;
+    private string viewMode = "Pivot"; // Pivot vs Flat
+    private string groupByField = "Allele";
+
+    protected override void OnInitialized()
+    {
+        ImportFromPage2();
+    }
+
+    private void ImportFromPage2()
+    {
+        if (StateService.GeneratedEpitopes != null && StateService.GeneratedEpitopes.Any())
+        {
+            currentDataset = StateService.GeneratedEpitopes;
+        }
+        else
+        {
+            currentDataset = GetFallbackMhcDataset();
+        }
+        rawDatasetCount = currentDataset.Count;
+        ApplyFilter();
+    }
+
+    private void ApplyFilter()
+    {
+        filteredEpitopes = FilteringService.FilterEpitopes(currentDataset, filterRequest);
+        UpdatePivot();
+        StateService.SetFilteredEpitopes(filteredEpitopes);
+    }
+
+    private void UpdatePivot()
+    {
+        pivotSummaries = FilteringService.GeneratePivotSummary(filteredEpitopes, groupByField);
+    }
+
+    private void SetViewMode(string mode)
+    {
+        viewMode = mode;
+    }
+
+    private async Task HandleMhcFileUpload(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file != null)
+        {
+            uploadedFileName = file.Name;
+            using var stream = file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024);
+            using var reader = new StreamReader(stream);
+            string content = await reader.ReadToEndAsync();
+
+            var parsed = FilteringService.ParseUploadedMhcFile(content, uploadedFileName);
+            if (parsed.Any())
+            {
+                currentDataset = parsed;
+                rawDatasetCount = parsed.Count;
+                ApplyFilter();
+            }
+        }
+    }
+
+    private async Task ExportCsv()
+    {
+        var csvLines = new List<string> { "Start,End,Sequence,Type,TargetAllele,IC50_nM,Antigenicity,Toxicity,Immunogenicity" };
+        foreach (var ep in filteredEpitopes)
+        {
+            csvLines.Add($"{ep.Start},{ep.End},{ep.Sequence},{ep.EpitopeType},{ep.TargetAllele},{ep.IC50},{ep.AntigenicityScore},{ep.ToxicityStatus},{ep.ImmunogenicityScore}");
+        }
+        string csvContent = string.Join("\n", csvLines);
+        // Prompt user download via data URI link in Blazor
+        await JS.InvokeVoidAsync("eval", $"const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(`{csvContent}`); a.download = 'filtered_mhc_epitopes.csv'; a.click();");
+    }
+
+    private void SendToVaccineBuilder()
+    {
+        StateService.SetFilteredEpitopes(filteredEpitopes);
+        StateService.SetActiveTab(4);
+    }
+
+    private List<EpitopePrediction> GetFallbackMhcDataset()
+    {
+        return new List<EpitopePrediction>
+        {
+            new EpitopePrediction { Start = 1, End = 9, Sequence = "FVNQHLCGS", EpitopeType = "MHC-I (CTL)", TargetAllele = "HLA-A*02:01", IC50 = 42.5, AntigenicityScore = 0.65, ToxicityStatus = "Non-Toxic", ImmunogenicityScore = 0.72 },
+            new EpitopePrediction { Start = 15, End = 23, Sequence = "YLYRLFRKS", EpitopeType = "MHC-I (CTL)", TargetAllele = "HLA-A*02:01", IC50 = 85.0, AntigenicityScore = 0.58, ToxicityStatus = "Non-Toxic", ImmunogenicityScore = 0.68 },
+            new EpitopePrediction { Start = 30, End = 38, Sequence = "KCNDPFLGV", EpitopeType = "MHC-I (CTL)", TargetAllele = "HLA-A*01:01", IC50 = 120.0, AntigenicityScore = 0.49, ToxicityStatus = "Non-Toxic", ImmunogenicityScore = 0.55 },
+            new EpitopePrediction { Start = 45, End = 59, Sequence = "ALYLVCGERGFFYTP", EpitopeType = "MHC-II (HTL)", TargetAllele = "HLA-DRB1*01:01", IC50 = 180.0, AntigenicityScore = 0.75, ToxicityStatus = "Non-Toxic", ImmunogenicityScore = 0.81 },
+            new EpitopePrediction { Start = 70, End = 84, Sequence = "STQDLFLPFFSNVTW", EpitopeType = "MHC-II (HTL)", TargetAllele = "HLA-DRB1*04:01", IC50 = 240.0, AntigenicityScore = 0.62, ToxicityStatus = "Non-Toxic", ImmunogenicityScore = 0.64 }
+        };
+    }
+}

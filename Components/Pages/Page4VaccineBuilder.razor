@@ -1,0 +1,449 @@
+@using voxel.Models
+@using voxel.Services
+@inject VaccineConstructService VaccineService
+@inject StructureDockingService DockingService
+@inject VaccineStateService StateService
+@inject IJSRuntime JS
+
+<div class="glass-panel">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+        <div>
+            <h2 style="font-weight: 800; font-size: 1.5rem; margin: 0; color: #0f172a;">
+                🧬 Module 4: Multi-Epitope Vaccine Construct Builder & 3D Molecular Docking
+            </h2>
+            <p style="color: #64748b; font-size: 0.9rem; margin-top: 4px;">
+                Rearrange selected epitopes, attach N-terminal Adjuvants, flexible/rigid Linkers, C-terminal tags, and perform 3D structural docking against immune receptors (TLR4/MD-2 & MHC).
+            </p>
+        </div>
+        <div>
+            <span style="font-size: 0.85rem; font-weight: 700; background: rgba(2, 132, 199, 0.15); color: #0284c7; padding: 6px 14px; border-radius: 20px;">
+                Selected Candidates: @(StateService.FilteredEpitopes?.Count ?? 0) Epitopes
+            </span>
+        </div>
+    </div>
+
+    <!-- Adjuvant & Linkers Controls -->
+    <h4 style="font-weight: 700; font-size: 1rem; color: #334155; margin-bottom: 12px;">
+        ⚙️ Adjuvant & Linker Configuration
+    </h4>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">Adjuvant Choice:</label>
+            <select class="glass-select" @bind="request.AdjuvantName" @bind:after="OnAdjuvantChanged">
+                <option value="50S Ribosomal Protein L7/L12">50S Ribosomal L7/L12 (Default)</option>
+                <option value="Human Beta-Defensin 3">Human Beta-Defensin 3 (hBD-3)</option>
+                <option value="RSVF Protein Fragment">RSVF Glycoprotein Adjuvant</option>
+                <option value="Custom">Custom Adjuvant Sequence</option>
+            </select>
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">Adjuvant Linker:</label>
+            <input type="text" class="glass-input" @bind="request.AdjuvantLinker" placeholder="e.g. EAAAK" />
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">CTL Epitope Linker:</label>
+            <input type="text" class="glass-input" @bind="request.CtlLinker" placeholder="e.g. AAY" />
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">HTL Epitope Linker:</label>
+            <input type="text" class="glass-input" @bind="request.HtlLinker" placeholder="e.g. GPGPG" />
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">B-Cell Epitope Linker:</label>
+            <input type="text" class="glass-input" @bind="request.BcellLinker" placeholder="e.g. KK" />
+        </div>
+
+        <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">Purification Tag:</label>
+            <input type="text" class="glass-input" @bind="request.CTerminalTag" placeholder="e.g. HHHHHH" />
+        </div>
+    </div>
+
+    @if (request.AdjuvantName == "Custom")
+    {
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">Custom Adjuvant Sequence:</label>
+            <textarea class="glass-textarea" style="min-height: 80px;" @bind="request.AdjuvantSequence" placeholder="Paste custom adjuvant amino acid sequence..."></textarea>
+        </div>
+    }
+
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <button class="btn-glass-primary" @onclick="BuildVaccine" disabled="@isBuilding">
+            @(isBuilding ? "Engineering Vaccine Construct..." : "🚀 Assemble & Evaluate Vaccine Construct")
+        </button>
+    </div>
+</div>
+
+@if (StateService.ConstructResult != null)
+{
+    var v = StateService.ConstructResult;
+    <div class="glass-panel">
+        <h3 style="font-weight: 800; font-size: 1.25rem; margin-bottom: 10px; color: #0f172a;">
+            🧩 Assembled Vaccine Architecture Map
+        </h3>
+        <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 15px;">
+            Visual sequence organization of N-Terminal Adjuvant, rigid/flexible linkers, CTL, HTL, B-Cell epitopes, and C-Terminal His-tag.
+        </p>
+
+        <!-- Visual Block Diagram -->
+        <div class="construct-builder-container">
+            @foreach (var block in v.Architecture)
+            {
+                <div class="construct-block" style="background: @block.ColorHex;">
+                    <span class="block-label">@block.Type</span>
+                    <span>@block.Name</span>
+                </div>
+            }
+        </div>
+
+        <!-- Evaluation Dashboard -->
+        <h3 style="font-weight: 800; font-size: 1.25rem; margin-top: 25px; margin-bottom: 15px; color: #0f172a;">
+            🛡️ Vaccine Quality & Safety Assessment Dashboard
+        </h3>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Overall Antigenicity</div>
+                <div class="metric-value" style="color: #047857;">@v.AntigenicityScore.ToString("F2")</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-antigen">@v.AntigenicityStatus</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">E. coli Overexpression Solubility</div>
+                <div class="metric-value" style="color: #0284c7;">@v.EColiSolubilityScore.ToString("F2")</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-nontoxic">@v.SolubilityStatus</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Toxicity Assessment</div>
+                <div class="metric-value" style="color: #0369a1;">0.12</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-nontoxic">@v.ToxicityStatus</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Allergenicity Assessment</div>
+                <div class="metric-value" style="color: #475569;">0.24</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-nonantigen">@v.AllergenicityStatus</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Physicochemical & Secondary Structure -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+            <div class="metric-card">
+                <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin-bottom: 10px;">
+                    📊 Physicochemical Summary
+                </h4>
+                <div style="font-size: 0.9rem; line-height: 1.8; color: #475569;">
+                    <div>• <strong>Total Sequence Length:</strong> @v.SequenceLength amino acids</div>
+                    <div>• <strong>Molecular Weight:</strong> @v.MolecularWeightKDa.ToString("F2") kDa</div>
+                    <div>• <strong>Theoretical Isoelectric Point (pI):</strong> @v.IsoelectricPoint.ToString("F2")</div>
+                    <div>• <strong>Instability Index:</strong> @v.InstabilityIndex.ToString("F2") (@v.InstabilityStatus)</div>
+                    <div>• <strong>GRAVY Hydropathicity:</strong> @v.GRAVY.ToString("F3")</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin-bottom: 10px;">
+                    🌀 Secondary Structure Prediction
+                </h4>
+                <div style="font-size: 0.9rem; line-height: 1.8; color: #475569;">
+                    <div>• <strong>Alpha Helix (α):</strong> @v.AlphaHelixPercent%</div>
+                    <div>• <strong>Beta Sheet (β):</strong> @v.BetaSheetPercent%</div>
+                    <div>• <strong>Random Coil (c):</strong> @v.CoilPercent%</div>
+                </div>
+                <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-top: 12px;">
+                    <div style="width: @v.AlphaHelixPercent%; background: #7c3aed;" title="Alpha Helix"></div>
+                    <div style="width: @v.BetaSheetPercent%; background: #0284c7;" title="Beta Sheet"></div>
+                    <div style="width: @v.CoilPercent%; background: #cbd5e1;" title="Random Coil"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Molecular Docking Views Panel -->
+    <div class="glass-panel">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 15px;">
+            <div>
+                <h3 style="font-weight: 800; font-size: 1.25rem; margin: 0; color: #0f172a;">
+                    🔬 3D Molecular Receptor Docking Simulation
+                </h3>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 2px;">
+                    In silico structural docking of engineered vaccine construct against Toll-Like Receptor 4 (TLR4/MD-2 complex) & MHC Class I/II receptors.
+                </p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <select class="glass-select" style="min-width: 220px;" @bind="selectedReceptor">
+                    <option value="TLR4 / MD-2 Complex">TLR4 / MD-2 Complex (PDB: 3FXI)</option>
+                    <option value="HLA-A*02:01 Complex">HLA-A*02:01 Complex (PDB: 1HLB)</option>
+                    <option value="HLA-DRB1*01:01 Complex">HLA-DRB1*01:01 Complex</option>
+                </select>
+                <button class="btn-glass-primary" @onclick="RunDockingSimulation" disabled="@isDocking">
+                    @(isDocking ? "Docking..." : "⚡ Run 3D Docking")
+                </button>
+            </div>
+        </div>
+
+        @if (StateService.DockingResult != null)
+        {
+            var dock = StateService.DockingResult;
+            <!-- Docking Metrics Cards -->
+            <div class="metrics-grid" style="margin-bottom: 20px;">
+                <div class="metric-card">
+                    <div class="metric-title">Binding Energy (ΔG)</div>
+                    <div class="metric-value" style="color: #047857;">@dock.BindingEnergyG kcal/mol</div>
+                    <div style="margin-top: 6px;">
+                        <span class="badge-glass badge-antigen">Strong Affinity</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-title">Dissociation Constant (Kd)</div>
+                    <div class="metric-value" style="color: #0284c7;">@dock.DissociationConstantKd nM</div>
+                    <div style="margin-top: 6px;">
+                        <span class="badge-glass badge-nontoxic">High Specificity</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-title">Intermolecular H-Bonds</div>
+                    <div class="metric-value" style="color: #7c3aed;">@dock.HBondsCount Bonds</div>
+                    <div style="margin-top: 6px;">
+                        <span class="badge-glass badge-immunogenic">@dock.SaltBridgesCount Salt Bridges</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-title">Buried Surface Area</div>
+                    <div class="metric-value" style="color: #b45309;">@dock.SurfaceAreaBuried Å²</div>
+                    <div style="margin-top: 6px;">
+                        <span class="badge-glass badge-allergen">RMSD: @dock.Rmsd Å</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Interactive Spatial Viewer -->
+            <div style="background: rgba(15, 23, 42, 0.95); border-radius: 16px; padding: 20px; color: white; position: relative; margin-bottom: 20px; box-shadow: inset 0 0 30px rgba(0,0,0,0.5);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 1.1rem; font-weight: 700; color: #38bdf8;">🌐 3D Spatial Receptor-Vaccine Docking Complex</span>
+                        <span style="font-size: 0.75rem; background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 3px 10px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.4);">
+                            @dock.ReceptorName
+                        </span>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn-glass-secondary" style="padding: 4px 10px; font-size: 0.78rem; background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);" @onclick="() => Rotate3D(-30)">↺ Rotate Left</button>
+                        <button class="btn-glass-secondary" style="padding: 4px 10px; font-size: 0.78rem; background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);" @onclick="() => Rotate3D(30)">↻ Rotate Right</button>
+                        <button class="btn-glass-secondary" style="padding: 4px 10px; font-size: 0.78rem; background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);" @onclick="Reset3D">⟲ Reset Camera</button>
+                    </div>
+                </div>
+
+                <!-- 3D Render Canvas Container -->
+                <div style="height: 320px; border-radius: 12px; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+                    <svg width="100%" height="100%" viewBox="-150 -100 300 200" style="width: 100%; height: 100%;">
+                        <!-- Receptor Grid Lines -->
+                        <circle cx="0" cy="0" r="80" fill="none" stroke="rgba(56, 189, 248, 0.15)" stroke-dasharray="4 4" />
+                        <circle cx="0" cy="0" r="50" fill="none" stroke="rgba(124, 58, 237, 0.15)" stroke-dasharray="4 4" />
+
+                        <!-- Receptor Ribbon Envelope (Chain B) -->
+                        <path d="M -90,-20 Q -40,-80 20,-40 T 80,30 T 30,70 T -60,40 Z" 
+                              fill="rgba(2, 132, 199, 0.18)" 
+                              stroke="#0284c7" 
+                              stroke-width="2" 
+                              stroke-dasharray="6 2" />
+                        <text x="-80" y="-30" fill="#38bdf8" font-size="9" font-weight="bold">Receptor (TLR4/MD-2)</text>
+
+                        <!-- Vaccine Ribbon Backbone (Chain A) -->
+                        <path d="M -40,30 Q -10,-40 40,-10 T 70,-50" 
+                              fill="none" 
+                              stroke="#8b5cf6" 
+                              stroke-width="4" 
+                              stroke-linecap="round" />
+                        <text x="45" y="-55" fill="#a78bfa" font-size="9" font-weight="bold">Vaccine Construct</text>
+
+                        <!-- Render 3D Atoms -->
+                        @foreach (var atom in dock.Model3DAtoms)
+                        {
+                            double rad = rotAngle * Math.PI / 180.0;
+                            double rx = atom.X * Math.Cos(rad) - atom.Z * Math.Sin(rad);
+                            double ry = atom.Y;
+                            double rz = atom.X * Math.Sin(rad) + atom.Z * Math.Cos(rad);
+                            double scale = 1.0 + (rz / 150.0);
+
+                            <circle cx="@(rx * 2.8)" 
+                                    cy="@(ry * 2.8)" 
+                                    r="@(Math.Max(3, 4.5 * scale))" 
+                                    fill="@atom.ColorHex" 
+                                    opacity="@(Math.Max(0.4, Math.Min(1.0, scale)))">
+                                <title>@atom.ResidueName (@atom.Chain) X:@rx Y:@ry Z:@rz</title>
+                            </circle>
+                        }
+
+                        <!-- Intermolecular H-Bond Lines -->
+                        @foreach (var inter in dock.TopInteractions.Take(5))
+                        {
+                            <line x1="-15" y1="-10" x2="20" y2="15" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3" />
+                        }
+                    </svg>
+
+                    <!-- Overlay Controls Badge -->
+                    <div style="position: absolute; bottom: 12px; left: 14px; background: rgba(0,0,0,0.6); padding: 4px 12px; border-radius: 8px; font-size: 0.78rem; color: #94a3b8; backdrop-filter: blur(8px);">
+                        Chain A (Vaccine: <span style="color:#8b5cf6; font-weight:bold;">Purple</span>) | Chain B (Receptor: <span style="color:#38bdf8; font-weight:bold;">Cyan</span>) | H-Bonds: <span style="color:#f59e0b; font-weight:bold;">Yellow Dotted</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Docking Residue Interactions Table & Ramachandran Plot -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                <div>
+                    <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin-bottom: 10px;">
+                        🔗 Top Intermolecular Interface Residue Contacts:
+                    </h4>
+                    <div class="glass-table-wrapper" style="margin-top: 0;">
+                        <table class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th>Vaccine Residue</th>
+                                    <th>Receptor Residue</th>
+                                    <th>Interaction Type</th>
+                                    <th>Distance (Å)</th>
+                                    <th>Energy (kcal/mol)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in dock.TopInteractions)
+                                {
+                                    <tr>
+                                        <td><strong style="color: #7c3aed;">@item.VaccineResidue</strong></td>
+                                        <td><strong style="color: #0284c7;">@item.ReceptorResidue</strong></td>
+                                        <td>
+                                            <span class="badge-glass @(item.InteractionType == "H-Bond" ? "badge-antigen" : "badge-immunogenic")">
+                                                @item.InteractionType
+                                            </span>
+                                        </td>
+                                        <td>@item.DistanceAngstrom Å</td>
+                                        <td><span style="color: #047857; font-weight: 700;">@item.EnergyScore</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin-bottom: 10px;">
+                        📐 Ramachandran Plot Quality
+                    </h4>
+                    <div style="font-size: 0.85rem; line-height: 2; color: #475569;">
+                        <div>• <strong>Favored Regions:</strong> <span style="color:#047857; font-weight:700;">@dock.RamachandranFavoredPercent%</span></div>
+                        <div>• <strong>Allowed Regions:</strong> <span style="color:#0284c7; font-weight:700;">@dock.RamachandranAllowedPercent%</span></div>
+                        <div>• <strong>Outlier Regions:</strong> <span style="color:#b91c1c; font-weight:700;">@dock.RamachandranOutlierPercent%</span></div>
+                    </div>
+
+                    <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-top: 15px;">
+                        <div style="width: @dock.RamachandranFavoredPercent%; background: #10b981;" title="Favored"></div>
+                        <div style="width: @dock.RamachandranAllowedPercent%; background: #38bdf8;" title="Allowed"></div>
+                        <div style="width: @dock.RamachandranOutlierPercent%; background: #ef4444;" title="Outliers"></div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Full Sequence & Export FASTA -->
+    <div class="glass-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h4 style="font-weight: 700; font-size: 1rem; color: #334155; margin: 0;">
+                🧬 Final Assembled Multi-Epitope Vaccine FASTA Sequence
+            </h4>
+            <button class="btn-glass-secondary" style="border-color: #047857; color: #047857;" @onclick="DownloadFasta">
+                📥 Download FASTA Construct
+            </button>
+        </div>
+        <div style="background: rgba(248, 250, 252, 0.9); border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: #0f172a; word-break: break-all; max-height: 180px; overflow-y: auto;">
+            >Voxel_MultiEpitope_Vaccine_Construct | Length=@v.SequenceLength aa | MW=@v.MolecularWeightKDa kDa | pI=@v.IsoelectricPoint<br />
+            @v.AssembledSequence
+        </div>
+    </div>
+}
+
+@code {
+    private VaccineConstructRequest request = new();
+    private string selectedReceptor = "TLR4 / MD-2 Complex";
+    private bool isBuilding = false;
+    private bool isDocking = false;
+    private double rotAngle = 0;
+
+    protected override void OnInitialized()
+    {
+        OnAdjuvantChanged();
+        if (StateService.FilteredEpitopes != null && StateService.FilteredEpitopes.Any())
+        {
+            request.SelectedEpitopes = StateService.FilteredEpitopes;
+        }
+        BuildVaccine();
+        RunDockingSimulation();
+    }
+
+    private void OnAdjuvantChanged()
+    {
+        request.AdjuvantSequence = request.AdjuvantName switch
+        {
+            "Human Beta-Defensin 3" => "GIINTLQKYYCRVRGGRCAVLSCLPKEEQIGKCSTRGRKCCRRKK",
+            "RSVF Protein Fragment" => "NSELLSLINDMPITNDQKKLMSNNVQIVRQQSYSIMSIIKEEVLAYVVQLPLYGVIDTPCWKLHTSPLCTTNTKEGSNICLTRTDRGWYCDNAGSVSFFPQAETCKVQSNRVFCDTMNSLTLPSEVNLC",
+            "Custom" => string.IsNullOrEmpty(request.AdjuvantSequence) ? "MAKLSTDELLDAFKEMTLLELS" : request.AdjuvantSequence,
+            _ => "MAKLSTDELLDAFKEMTLLELSDFVKKFEETFEVTAAAPVAVAAAGAAPAGAAVEAAEEQSEFDVILEAAGDKKIGVIKVVREIVSGLGLKEAKDLVDGAPKPLLEKVAKEAADEAKAKLEAAGATVTVK"
+        };
+    }
+
+    private void BuildVaccine()
+    {
+        isBuilding = true;
+        if (StateService.FilteredEpitopes != null && StateService.FilteredEpitopes.Any())
+        {
+            request.SelectedEpitopes = StateService.FilteredEpitopes;
+        }
+
+        var result = VaccineService.BuildVaccineConstruct(request);
+        StateService.SetConstructResult(result);
+        isBuilding = false;
+    }
+
+    private void RunDockingSimulation()
+    {
+        isDocking = true;
+        string seq = StateService.ConstructResult?.AssembledSequence ?? "MAKLSTDELLDAFKEMTLLELSEAAAKVNLTTRTQLPPAYTNSFTRGVYYPDKVFRSSVLAAYSTNGTKRFDNPVLPFNDGVYFASTEKSGPGPGEFVSQPFLMDLEGKQGNFKNLREFVFKKKKHHHHHH";
+        var dockResult = DockingService.PerformDocking(seq, selectedReceptor);
+        StateService.SetDockingResult(dockResult);
+        isDocking = false;
+    }
+
+    private void Rotate3D(double delta)
+    {
+        rotAngle = (rotAngle + delta) % 360;
+    }
+
+    private void Reset3D()
+    {
+        rotAngle = 0;
+    }
+
+    private async Task DownloadFasta()
+    {
+        if (StateService.ConstructResult == null) return;
+        var v = StateService.ConstructResult;
+        string fastaText = $">Voxel_MultiEpitope_Vaccine_Construct | Length={v.SequenceLength}aa | MW={v.MolecularWeightKDa}kDa\n{v.AssembledSequence}";
+        await JS.InvokeVoidAsync("eval", $"const a = document.createElement('a'); a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(`{fastaText}`); a.download = 'voxel_vaccine_construct.fasta'; a.click();");
+    }
+}

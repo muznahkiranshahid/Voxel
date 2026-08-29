@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "MULNeGeWf2c=",
+  "success": true,
+  "projectFilePath": "/home/mkshahid/Downloads/voxel/voxel.csproj",
+  "expectedPackageFiles": [
+    "/home/mkshahid/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.11/microsoft.aspnetcore.app.internal.assets.10.0.11.nupkg.sha512"
+  ],
+  "logs": []
+}

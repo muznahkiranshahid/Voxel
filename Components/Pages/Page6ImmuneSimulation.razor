@@ -1,0 +1,311 @@
+@using voxel.Models
+@using voxel.Services
+@inject ImmuneSimulationService SimulationService
+@inject CleavagePredictionService CleavageService
+@inject VaccineStateService StateService
+@inject IJSRuntime JS
+
+<div class="glass-panel">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+        <div>
+            <h2 style="font-weight: 800; font-size: 1.5rem; margin: 0; color: #0f172a;">
+                🛡️ Module 6: In Silico Immune Simulation & Proteasomal Cleavage
+            </h2>
+            <p style="color: #64748b; font-size: 0.9rem; margin-top: 4px;">
+                Simulate humoral antibody production (IgM, IgG1, IgG2), cellular CD4+/CD8+ memory T-cell proliferation, cytokine kinetics, and C-terminal proteasomal cleavage map.
+            </p>
+        </div>
+        <div>
+            <span style="font-size: 0.85rem; font-weight: 700; background: rgba(16, 185, 129, 0.15); color: #047857; padding: 6px 14px; border-radius: 20px;">
+                C-ImmSim & ProteaSMM AI Engine
+            </span>
+        </div>
+    </div>
+
+    <!-- Simulation Parameters Header -->
+    <div style="background: rgba(255, 255, 255, 0.6); padding: 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.9); margin-bottom: 20px;">
+        <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin-bottom: 12px;">
+            ⚙️ Immunization Schedule & Dose Parameters:
+        </h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 15px;">
+            <div>
+                <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">Injection Schedule:</label>
+                <select class="glass-select" @bind="schedulePreset" @bind:after="OnSchedulePresetChanged">
+                    <option value="PrimeBoostBooster">Day 0, Day 14, Day 28 (Prime + 2 Boosts)</option>
+                    <option value="PrimeBoost">Day 0, Day 21 (Prime + 1 Boost)</option>
+                    <option value="SingleDose">Day 0 (Single Primary Dose)</option>
+                </select>
+            </div>
+
+            <div>
+                <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">Antigen Dose (µg):</label>
+                <input type="number" class="glass-input" @bind="simRequest.AntigenDoseUg" min="10" max="200" step="10" />
+            </div>
+
+            <div>
+                <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 6px;">Simulation Duration:</label>
+                <select class="glass-select" @bind="simRequest.TotalSimulationDays">
+                    <option value="30">30 Days</option>
+                    <option value="60">60 Days (Default)</option>
+                    <option value="90">90 Days</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-glass-primary" @onclick="RunSimulation" disabled="@isSimulating">
+            @(isSimulating ? "Running Immune Kinetic Simulation..." : "🚀 Run In Silico Immune Response Simulation")
+        </button>
+    </div>
+</div>
+
+@if (StateService.SimulationResult != null)
+{
+    var sim = StateService.SimulationResult;
+
+    <!-- Immune Simulation Dashboard Cards -->
+    <div class="glass-panel">
+        <h3 style="font-weight: 800; font-size: 1.25rem; margin-bottom: 15px; color: #0f172a;">
+            📈 Immune Response Kinetic Metrics (60-Day Evaluation)
+        </h3>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Peak Total IgG Titer</div>
+                <div class="metric-value" style="color: #047857;">@sim.PeakIgGTiter A.U.</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-antigen">High Neutralizing Titer</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Day of Peak Response</div>
+                <div class="metric-value" style="color: #0284c7;">Day @sim.DayOfPeakIgG</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-nontoxic">Post-Secondary Boost</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Memory Cell Persistence</div>
+                <div class="metric-value" style="color: #7c3aed;">@sim.MemoryCellPersistenceIndex%</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-immunogenic">Long-Term Memory</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Cytokine Response Score</div>
+                <div class="metric-value" style="color: #b45309;">@sim.CytokineResponseScore</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-allergen">Th1-Biased IFN-γ Peak</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulation Verdict Box -->
+        <div style="margin-top: 20px; padding: 14px 18px; background: rgba(16, 185, 129, 0.1); border: 1.5px solid rgba(16, 185, 129, 0.3); border-radius: 12px; color: #047857; font-weight: 600; font-size: 0.9rem;">
+            ✅ <strong>Immunological Verdict:</strong> @sim.ImmunogenicityVerdict
+            <div style="font-weight: 400; font-size: 0.85rem; margin-top: 4px; color: #065f46;">
+                @sim.SimulationSummary
+            </div>
+        </div>
+
+        <!-- Interactive Dynamic Chart Visualizers -->
+        <!-- Chart 1: Antibody Dynamics (IgM, IgG1, IgG2) -->
+        <div style="margin-top: 25px; background: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.9);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin: 0;">
+                    💉 Humoral Immunity: Antibody Concentration Dynamics Over Time (A.U.)
+                </h4>
+                <div style="display: flex; gap: 12px; font-size: 0.8rem; font-weight: 700;">
+                    <span style="color: #7c3aed;">■ IgM</span>
+                    <span style="color: #0284c7;">■ IgG1</span>
+                    <span style="color: #10b981;">■ IgG2</span>
+                    <span style="color: #0f172a;">— Total IgG</span>
+                </div>
+            </div>
+
+            <!-- Custom SVG/Canvas Curve Visualizer -->
+            <div style="height: 180px; width: 100%; display: flex; align-items: flex-end; gap: 4px; padding-top: 20px; border-bottom: 2px solid #cbd5e1; position: relative;">
+                @foreach (var pt in sim.TimeSeries.Where((x, idx) => idx % 2 == 0))
+                {
+                    double maxIg = Math.Max(1.0, sim.PeakIgGTiter);
+                    double hIgM = (pt.IgM / maxIg) * 140;
+                    double hIgG1 = (pt.IgG1 / maxIg) * 140;
+                    double hIgG2 = (pt.IgG2 / maxIg) * 140;
+
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative;"
+                         title="Day @pt.Day: IgM=@pt.IgM, IgG1=@pt.IgG1, IgG2=@pt.IgG2, Total IgG=@pt.TotalIgG">
+                        <div style="width: 100%; display: flex; align-items: flex-end; gap: 1px;">
+                            <div style="flex: 1; height: @(hIgM)px; background: #7c3aed; border-radius: 2px 2px 0 0;"></div>
+                            <div style="flex: 1; height: @(hIgG1)px; background: #0284c7; border-radius: 2px 2px 0 0;"></div>
+                            <div style="flex: 1; height: @(hIgG2)px; background: #10b981; border-radius: 2px 2px 0 0;"></div>
+                        </div>
+                        <span style="font-size: 0.68rem; color: #94a3b8; margin-top: 4px;">D@(pt.Day)</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Chart 2: T-Cell & Cytokine Dynamics -->
+        <div style="margin-top: 25px; background: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.9);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin: 0;">
+                    🧪 Cellular Immunity & Cytokines: Memory T-Cells & IFN-γ Response
+                </h4>
+                <div style="display: flex; gap: 12px; font-size: 0.8rem; font-weight: 700;">
+                    <span style="color: #6d28d9;">■ Active CTL (CD8+)</span>
+                    <span style="color: #0369a1;">■ Active HTL (CD4+)</span>
+                    <span style="color: #b45309;">■ IFN-γ (ng/mL)</span>
+                </div>
+            </div>
+
+            <div style="height: 160px; width: 100%; display: flex; align-items: flex-end; gap: 4px; padding-top: 20px; border-bottom: 2px solid #cbd5e1;">
+                @foreach (var pt in sim.TimeSeries.Where((x, idx) => idx % 2 == 0))
+                {
+                    double maxCtl = Math.Max(1.0, sim.TimeSeries.Max(t => t.ActiveCTL));
+                    double hCtl = (pt.ActiveCTL / maxCtl) * 120;
+                    double hHtl = (pt.ActiveHTL / Math.Max(1.0, sim.TimeSeries.Max(t => t.ActiveHTL))) * 120;
+                    double hIfn = (pt.InterferonGamma / Math.Max(1.0, sim.TimeSeries.Max(t => t.InterferonGamma))) * 120;
+
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;"
+                         title="Day @pt.Day: Active CTL=@pt.ActiveCTL, Active HTL=@pt.ActiveHTL, IFN-g=@pt.InterferonGamma ng/mL">
+                        <div style="width: 100%; display: flex; align-items: flex-end; gap: 1px;">
+                            <div style="flex: 1; height: @(hCtl)px; background: #6d28d9; border-radius: 2px 2px 0 0;"></div>
+                            <div style="flex: 1; height: @(hHtl)px; background: #0369a1; border-radius: 2px 2px 0 0;"></div>
+                            <div style="flex: 1; height: @(hIfn)px; background: #f59e0b; border-radius: 2px 2px 0 0;"></div>
+                        </div>
+                        <span style="font-size: 0.68rem; color: #94a3b8; margin-top: 4px;">D@(pt.Day)</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Section 2: Proteasomal Cleavage & TAP Transport Prediction -->
+@if (StateService.CleavageResult != null)
+{
+    var cleav = StateService.CleavageResult;
+    <div class="glass-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+            <div>
+                <h3 style="font-weight: 800; font-size: 1.25rem; margin: 0; color: #0f172a;">
+                    ✂️ Immunoproteasome Cleavage & TAP Transport Efficiency Analysis
+                </h3>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 2px;">
+                    Evaluates C-terminal proteasomal cleavage likelihood across vaccine construct junctions to prevent junctional neo-epitopes and maximize TAP transporter uptake.
+                </p>
+            </div>
+            <button class="btn-glass-secondary" style="border-color: #7c3aed; color: #7c3aed;" @onclick="RecalculateCleavage">
+                ⚡ Re-Run Proteasomal Cleavage Model
+            </button>
+        </div>
+
+        <div class="metrics-grid" style="margin-bottom: 20px;">
+            <div class="metric-card">
+                <div class="metric-title">Predicted Cleavage Sites</div>
+                <div class="metric-value" style="color: #047857;">@cleav.TotalCleavageSites Sites</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-antigen">Score ≥ 0.65</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Average Cleavage Score</div>
+                <div class="metric-value" style="color: #0284c7;">@cleav.AverageCleavageScore</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-nontoxic">High Specificity</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">TAP Transport Efficiency</div>
+                <div class="metric-value" style="color: #7c3aed;">@cleav.TapTransportEfficiency</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-immunogenic">Efficient Translocation</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Generated Native Peptides</div>
+                <div class="metric-value" style="color: #b45309;">@cleav.GeneratedPeptideFragments.Count Peptides</div>
+                <div style="margin-top: 6px;">
+                    <span class="badge-glass badge-allergen">8-14 aa Range</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cleavage Score Site Map Visualizer -->
+        <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin-bottom: 10px;">
+            📊 Construct Residue Cleavage Score Map (0.0 to 1.0):
+        </h4>
+        <div style="background: rgba(248, 250, 252, 0.9); border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 16px; max-height: 240px; overflow-y: auto;">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                @foreach (var site in cleav.Sites)
+                {
+                    string color = site.CleavageScore >= 0.80 ? "#10b981" : (site.CleavageScore >= 0.65 ? "#38bdf8" : "#cbd5e1");
+                    <div style="display: flex; flex-direction: column; align-items: center; width: 28px; padding: 4px 2px; border-radius: 6px; background: rgba(255,255,255,0.8); border: 1px solid #e2e8f0;"
+                         title="Pos @site.Position (@site.Residue): Cleavage Score=@site.CleavageScore, TAP=@site.TapTransportScore (@site.Assessment)">
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: #0f172a;">@site.Residue</span>
+                        <div style="width: 100%; height: 24px; background: #f1f5f9; border-radius: 3px; display: flex; align-items: flex-end; margin-top: 2px;">
+                            <div style="width: 100%; height: @((site.CleavageScore * 100))%; background: @color; border-radius: 3px;"></div>
+                        </div>
+                        <span style="font-size: 0.65rem; color: #64748b; margin-top: 2px;">@site.Position</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Generated Epitope Fragments -->
+        <h4 style="font-weight: 700; font-size: 0.95rem; color: #334155; margin-top: 20px; margin-bottom: 8px;">
+            🧩 Predicted Processed Antigenic Peptides:
+        </h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            @foreach (var frag in cleav.GeneratedPeptideFragments)
+            {
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; background: rgba(16, 185, 129, 0.12); color: #047857; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                    ✂️ @frag (Len: @frag.Length)
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private ImmuneSimulationRequest simRequest = new();
+    private string schedulePreset = "PrimeBoostBooster";
+    private bool isSimulating = false;
+
+    protected override void OnInitialized()
+    {
+        OnSchedulePresetChanged();
+        RunSimulation();
+        RecalculateCleavage();
+    }
+
+    private void OnSchedulePresetChanged()
+    {
+        simRequest.InjectionDays = schedulePreset switch
+        {
+            "PrimeBoost" => new List<int> { 0, 21 },
+            "SingleDose" => new List<int> { 0 },
+            _ => new List<int> { 0, 14, 28 }
+        };
+    }
+
+    private void RunSimulation()
+    {
+        isSimulating = true;
+        var result = SimulationService.SimulateImmuneResponse(simRequest);
+        StateService.SetSimulationResult(result);
+        isSimulating = false;
+    }
+
+    private void RecalculateCleavage()
+    {
+        string seq = StateService.ConstructResult?.AssembledSequence ?? "MAKLSTDELLDAFKEMTLLELSEAAAKVNLTTRTQLPPAYTNSFTRGVYYPDKVFRSSVLAAYSTNGTKRFDNPVLPFNDGVYFASTEKSGPGPGEFVSQPFLMDLEGKQGNFKNLREFVFKKKKHHHHHH";
+        var result = CleavageService.PredictCleavage(seq);
+        StateService.SetCleavageResult(result);
+    }
+}

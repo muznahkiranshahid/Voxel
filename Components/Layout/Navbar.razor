@@ -1,0 +1,80 @@
+@using voxel.Services
+@inject VaccineStateService StateService
+@inject IJSRuntime JS
+
+<div class="glass-panel" style="padding: 16px 24px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.85); border-radius: 18px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+        <div class="brand-title" style="cursor: pointer;" @onclick="() => SelectTab(1)">
+            <span style="font-size: 2.2rem; line-height: 1;">🧬</span>
+            <div>
+                <div style="line-height: 1.1; font-size: 1.6rem; letter-spacing: -0.5px;">Voxel</div>
+                <div style="font-size: 0.82rem; font-weight: 600; color: #64748b; margin-top: 2px;">
+                    Next-Gen Immunological Analysis & Multi-Epitope Vaccine Suite
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <!-- <div style="font-size: 0.8rem; background: rgba(124, 58, 237, 0.1); color: #7c3aed; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(124, 58, 237, 0.2);">
+                ⚡ ASP.NET Core 10 & Blazor
+            </div> -->
+
+            @if (StateService.AnalysisResult != null)
+            {
+                <div style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.12); color: #047857; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.3); display: flex; align-items: center; gap: 6px;">
+                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
+                    <span>Target: @(Truncate(StateService.AnalysisResult.Header, 24))</span>
+                </div>
+            }
+
+            @if (StateService.FilteredEpitopes != null && StateService.FilteredEpitopes.Any())
+            {
+                <div style="font-size: 0.8rem; background: rgba(2, 132, 199, 0.12); color: #0284c7; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(2, 132, 199, 0.3);">
+                    🎯 Candidates: @StateService.FilteredEpitopes.Count Epitopes
+                </div>
+            }
+
+            @if (StateService.ConstructResult != null)
+            {
+                <div style="font-size: 0.8rem; background: rgba(139, 92, 246, 0.12); color: #6d28d9; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(139, 92, 246, 0.3);">
+                    🧩 Construct: @StateService.ConstructResult.SequenceLength aa
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- 6 Module Navigation Tabs -->
+    <div class="nav-tabs-glass" style="margin-top: 16px;">
+        <button class="tab-btn @(StateService.ActiveTab == 1 ? "active" : "")" @onclick="() => SelectTab(1)">
+            <span>🧪 1. Protein Analysis</span>
+        </button>
+        <button class="tab-btn @(StateService.ActiveTab == 2 ? "active" : "")" @onclick="() => SelectTab(2)">
+            <span>🔬 2. Epitope Generation</span>
+        </button>
+        <button class="tab-btn @(StateService.ActiveTab == 3 ? "active" : "")" @onclick="() => SelectTab(3)">
+            <span>📊 3. MHC Filtering</span>
+        </button>
+        <button class="tab-btn @(StateService.ActiveTab == 4 ? "active" : "")" @onclick="() => SelectTab(4)">
+            <span>🧬 4. Vaccine & 3D Docking</span>
+        </button>
+        <button class="tab-btn @(StateService.ActiveTab == 5 ? "active" : "")" @onclick="() => SelectTab(5)">
+            <span>🌍 5. Population Coverage</span>
+        </button>
+        <button class="tab-btn @(StateService.ActiveTab == 6 ? "active" : "")" @onclick="() => SelectTab(6)">
+            <span>🛡️ 6. Immune Simulation</span>
+        </button>
+    </div>
+</div>
+
+@code {
+    private void SelectTab(int tabIndex)
+    {
+        StateService.SetActiveTab(tabIndex);
+    }
+
+    private string Truncate(string input, int maxLen)
+    {
+        if (string.IsNullOrEmpty(input)) return string.Empty;
+        return input.Length > maxLen ? input.Substring(0, maxLen) + "..." : input;
+    }
+}

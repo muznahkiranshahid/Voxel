@@ -1,0 +1,53 @@
+@page "/"
+@using voxel.Services
+@inject VaccineStateService StateService
+@implements IDisposable
+@rendermode InteractiveServer
+
+<PageTitle>Voxel| Multi-Epitope Vaccine Suite</PageTitle>
+
+<div style="max-width: 1380px; margin: 0 auto; padding: 20px 24px;">
+    <!-- Glass Main Navigation Navbar -->
+    <Navbar />
+
+    <!-- Active Module Component Rendering -->
+    @switch (StateService.ActiveTab)
+    {
+        case 1:
+            <Page1ProteinAnalysis />
+            break;
+        case 2:
+            <Page2EpitopeGeneration />
+            break;
+        case 3:
+            <Page3MhcFiltering />
+            break;
+        case 4:
+            <Page4VaccineBuilder />
+            break;
+        case 5:
+            <Page5PopulationCoverage />
+            break;
+        case 6:
+            <Page6ImmuneSimulation />
+            break;
+        default:
+            <Page1ProteinAnalysis />
+            break;
+    }
+
+    <!-- Glass Footer -->
+    <Footer />
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        StateService.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        StateService.OnChange -= StateHasChanged;
+    }
+}
