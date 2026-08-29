@@ -99,3 +99,4 @@
 /home/mkshahid/Downloads/voxel/obj/Debug/net10.0/voxel.genruntimeconfig.cache
 /home/mkshahid/Downloads/voxel/obj/Debug/net10.0/ref/voxel.dll
 /home/mkshahid/Downloads/voxel/obj/Debug/net10.0/compressed/pdp3z3ymbd-{0}-c7g0ouqbwx-c7g0ouqbwx.gz
+/home/mkshahid/Downloads/voxel/obj/Debug/net10.0/voxel.sourcelink.json
