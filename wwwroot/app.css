@@ -244,6 +244,7 @@ html, body {
     border: 1px solid rgba(255, 255, 255, 0.9);
     background: rgba(255, 255, 255, 0.7);
     margin-top: 16px;
+    -webkit-overflow-scrolling: touch;
 }
 
 .glass-table {
@@ -285,6 +286,8 @@ html, body {
     border-radius: 16px;
     border: 1.5px dashed #cbd5e1;
     margin-top: 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .construct-block {
@@ -340,4 +343,156 @@ html, body {
 }
 ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS (Mobile, Tablet, Desktop, Ultra-Wide)
+   ========================================================================== */
+
+/* Utility Flex & Grid Helper Classes */
+.responsive-grid-2col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.responsive-grid-3col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.responsive-docking-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+/* Large Screens (Desktops & Laptops < 1200px) */
+@media (max-width: 1200px) {
+    .responsive-docking-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Medium Screens (Tablets & Small Laptops < 992px) */
+@media (max-width: 992px) {
+    .nav-tabs-glass {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .nav-tabs-glass::-webkit-scrollbar {
+        height: 4px;
+    }
+    .nav-tabs-glass::-webkit-scrollbar-thumb {
+        background: rgba(124, 58, 237, 0.3);
+        border-radius: 4px;
+    }
+
+    .tab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        scroll-snap-align: start;
+        padding: 9px 14px;
+        font-size: 0.85rem;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+    }
+
+    .metric-value {
+        font-size: 1.25rem;
+    }
+}
+
+/* Mobile Devices (Phones < 768px) */
+@media (max-width: 768px) {
+    .glass-panel {
+        padding: 16px;
+        margin-bottom: 16px;
+        border-radius: 14px;
+    }
+
+    .brand-title {
+        font-size: 1.25rem;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+    }
+
+    .metric-card {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .metric-title {
+        font-size: 0.72rem;
+    }
+
+    .metric-value {
+        font-size: 1.1rem;
+    }
+
+    .btn-glass-primary {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.9rem;
+    }
+
+    .btn-glass-secondary {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    .glass-input, .glass-select, .glass-textarea {
+        padding: 10px 12px;
+        font-size: 0.88rem;
+    }
+
+    .glass-table th, .glass-table td {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .construct-builder-container {
+        padding: 12px;
+    }
+
+    .construct-block {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+    }
+}
+
+/* Small Mobile Screens (< 480px) */
+@media (max-width: 480px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-tabs-glass {
+        padding: 4px;
+    }
+
+    .tab-btn {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .badge-glass {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+    }
 }

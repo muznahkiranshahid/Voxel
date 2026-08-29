@@ -40,7 +40,7 @@
 /home/mkshahid/Downloads/voxel/obj/Release/net10.0/scopedcss/Components/Layout/ReconnectModal.razor.rz.scp.css
 /home/mkshahid/Downloads/voxel/obj/Release/net10.0/scopedcss/bundle/voxel.styles.css
 /home/mkshahid/Downloads/voxel/obj/Release/net10.0/scopedcss/projectbundle/voxel.bundle.scp.css
-/home/mkshahid/Downloads/voxel/obj/Release/net10.0/compressed/pdp3z3ymbd-{0}-c7g0ouqbwx-c7g0ouqbwx.gz
+/home/mkshahid/Downloads/voxel/obj/Release/net10.0/compressed/pdp3z3ymbd-{0}-t8w6aplpqd-t8w6aplpqd.gz
 /home/mkshahid/Downloads/voxel/obj/Release/net10.0/compressed/ealpifgjl2-{0}-bqjiyaj88i-bqjiyaj88i.gz
 /home/mkshahid/Downloads/voxel/obj/Release/net10.0/compressed/92lxz4w57v-{0}-c2jlpeoesf-c2jlpeoesf.gz
 /home/mkshahid/Downloads/voxel/obj/Release/net10.0/compressed/cdv9jdcjfx-{0}-erw9l3u2r3-erw9l3u2r3.gz

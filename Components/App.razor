@@ -17,7 +17,24 @@
 <body>
     <Routes />
     <ReconnectModal />
-    <script src="@Assets["_framework/blazor.web.js"]"></script>
+
+    <!-- 1. Add autostart="false" to prevent default startup -->
+    <script src="@Assets["_framework/blazor.web.js"]" autostart="false"></script>
+
+    <!-- 2. Manually start Blazor with custom circuit reconnection settings -->
+    <script>
+        Blazor.start({
+            circuit: {
+                reconnectionOptions: {
+                    maxRetries: 15,
+                    retryIntervalMilliseconds: (previousAttempts, maxRetries) => {
+                        // Immediately retry for the first 5 attempts, then back off slightly
+                        return previousAttempts < 5 ? 500 : 2000;
+                    }
+                }
+            }
+        });
+    </script>
 </body>
 
 </html>
