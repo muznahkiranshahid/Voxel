@@ -13,525 +13,81 @@
   "ProjectWorkspaceState": {
     "TagHelpers": [
       {
-        "HashCode": -1885825545,
+        "HashCode": -20952703,
         "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Weather",
+        "Name": "voxel.Components.App",
         "AssemblyName": "voxel",
         "CaseSensitive": true,
         "TagMatchingRules": [
           {
-            "TagName": "Weather"
+            "TagName": "App"
           }
         ],
         "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Weather",
-          "Common.TypeNameIdentifier": "Weather",
-          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Common.TypeName": "voxel.Components.App",
+          "Common.TypeNameIdentifier": "App",
+          "Common.TypeNamespace": "voxel.Components",
           "Runtime.Name": "Components.IComponent"
         }
       },
       {
-        "HashCode": -114206660,
+        "HashCode": 2070012171,
         "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Weather",
+        "Name": "voxel.Components.App",
         "AssemblyName": "voxel",
         "CaseSensitive": true,
         "TagMatchingRules": [
           {
-            "TagName": "voxel.Components.Pages.Weather"
+            "TagName": "voxel.Components.App"
           }
         ],
         "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Weather",
-          "Common.TypeNameIdentifier": "Weather",
-          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Common.TypeName": "voxel.Components.App",
+          "Common.TypeNameIdentifier": "App",
+          "Common.TypeNamespace": "voxel.Components",
           "Components.NameMatch": "Components.FullyQualifiedNameMatch",
           "Runtime.Name": "Components.IComponent"
         }
       },
       {
-        "HashCode": 84937402,
+        "HashCode": -451499481,
         "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Counter",
+        "Name": "voxel.Components.Layout.Footer",
         "AssemblyName": "voxel",
         "CaseSensitive": true,
         "TagMatchingRules": [
           {
-            "TagName": "Counter"
+            "TagName": "Footer"
           }
         ],
         "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Counter",
-          "Common.TypeNameIdentifier": "Counter",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1109109134,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Counter",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Counter"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Counter",
-          "Common.TypeNameIdentifier": "Counter",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1787744768,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page4VaccineBuilder",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Page4VaccineBuilder"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page4VaccineBuilder",
-          "Common.TypeNameIdentifier": "Page4VaccineBuilder",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 180159161,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page4VaccineBuilder",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Page4VaccineBuilder"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page4VaccineBuilder",
-          "Common.TypeNameIdentifier": "Page4VaccineBuilder",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 946316903,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page2EpitopeGeneration",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Page2EpitopeGeneration"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page2EpitopeGeneration",
-          "Common.TypeNameIdentifier": "Page2EpitopeGeneration",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 714498094,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page2EpitopeGeneration",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Page2EpitopeGeneration"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page2EpitopeGeneration",
-          "Common.TypeNameIdentifier": "Page2EpitopeGeneration",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -487282517,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page3MhcFiltering",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Page3MhcFiltering"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page3MhcFiltering",
-          "Common.TypeNameIdentifier": "Page3MhcFiltering",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 407796689,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page3MhcFiltering",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Page3MhcFiltering"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page3MhcFiltering",
-          "Common.TypeNameIdentifier": "Page3MhcFiltering",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1787452947,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.NotFound",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "NotFound"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.NotFound",
-          "Common.TypeNameIdentifier": "NotFound",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 749446188,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.NotFound",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.NotFound"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.NotFound",
-          "Common.TypeNameIdentifier": "NotFound",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -102180657,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page5PopulationCoverage",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Page5PopulationCoverage"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page5PopulationCoverage",
-          "Common.TypeNameIdentifier": "Page5PopulationCoverage",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1631370349,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page5PopulationCoverage",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Page5PopulationCoverage"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page5PopulationCoverage",
-          "Common.TypeNameIdentifier": "Page5PopulationCoverage",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 757145912,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page1ProteinAnalysis",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Page1ProteinAnalysis"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page1ProteinAnalysis",
-          "Common.TypeNameIdentifier": "Page1ProteinAnalysis",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 611761349,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page1ProteinAnalysis",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Page1ProteinAnalysis"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page1ProteinAnalysis",
-          "Common.TypeNameIdentifier": "Page1ProteinAnalysis",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -163069554,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Error",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Error"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Error",
-          "Common.TypeNameIdentifier": "Error",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1134383943,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Error",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Error"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Error",
-          "Common.TypeNameIdentifier": "Error",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 642992843,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page6ImmuneSimulation",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Page6ImmuneSimulation"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page6ImmuneSimulation",
-          "Common.TypeNameIdentifier": "Page6ImmuneSimulation",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -2118418009,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Page6ImmuneSimulation",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Page6ImmuneSimulation"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Page6ImmuneSimulation",
-          "Common.TypeNameIdentifier": "Page6ImmuneSimulation",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 1785860893,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Home",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Home"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Home",
-          "Common.TypeNameIdentifier": "Home",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 1118023020,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Pages.Home",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Pages.Home"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Pages.Home",
-          "Common.TypeNameIdentifier": "Home",
-          "Common.TypeNamespace": "voxel.Components.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 2083148134,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Layout.NavMenu",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "NavMenu"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Layout.NavMenu",
-          "Common.TypeNameIdentifier": "NavMenu",
+          "Common.TypeName": "voxel.Components.Layout.Footer",
+          "Common.TypeNameIdentifier": "Footer",
           "Common.TypeNamespace": "voxel.Components.Layout",
           "Runtime.Name": "Components.IComponent"
         }
       },
       {
-        "HashCode": 1787149330,
+        "HashCode": -2020324409,
         "Kind": "Components.Component",
-        "Name": "voxel.Components.Layout.NavMenu",
+        "Name": "voxel.Components.Layout.Footer",
         "AssemblyName": "voxel",
         "CaseSensitive": true,
         "TagMatchingRules": [
           {
-            "TagName": "voxel.Components.Layout.NavMenu"
+            "TagName": "voxel.Components.Layout.Footer"
           }
         ],
         "Metadata": {
-          "Common.TypeName": "voxel.Components.Layout.NavMenu",
-          "Common.TypeNameIdentifier": "NavMenu",
+          "Common.TypeName": "voxel.Components.Layout.Footer",
+          "Common.TypeNameIdentifier": "Footer",
           "Common.TypeNamespace": "voxel.Components.Layout",
           "Components.NameMatch": "Components.FullyQualifiedNameMatch",
           "Runtime.Name": "Components.IComponent"
         }
       },
       {
-        "HashCode": -703656119,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Layout.ReconnectModal",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "ReconnectModal"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Layout.ReconnectModal",
-          "Common.TypeNameIdentifier": "ReconnectModal",
-          "Common.TypeNamespace": "voxel.Components.Layout",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1421912869,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Layout.ReconnectModal",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Layout.ReconnectModal"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Layout.ReconnectModal",
-          "Common.TypeNameIdentifier": "ReconnectModal",
-          "Common.TypeNamespace": "voxel.Components.Layout",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 524945711,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Layout.Navbar",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "Navbar"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Layout.Navbar",
-          "Common.TypeNameIdentifier": "Navbar",
-          "Common.TypeNamespace": "voxel.Components.Layout",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1692079837,
-        "Kind": "Components.Component",
-        "Name": "voxel.Components.Layout.Navbar",
-        "AssemblyName": "voxel",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "voxel.Components.Layout.Navbar"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "voxel.Components.Layout.Navbar",
-          "Common.TypeNameIdentifier": "Navbar",
-          "Common.TypeNamespace": "voxel.Components.Layout",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1087038181,
+        "HashCode": 396528735,
         "Kind": "Components.Component",
         "Name": "voxel.Components.Layout.MainLayout",
         "AssemblyName": "voxel",
@@ -562,7 +118,7 @@
         }
       },
       {
-        "HashCode": -2016280469,
+        "HashCode": -1811257577,
         "Kind": "Components.Component",
         "Name": "voxel.Components.Layout.MainLayout",
         "AssemblyName": "voxel",
@@ -594,7 +150,7 @@
         }
       },
       {
-        "HashCode": -461589281,
+        "HashCode": -1451418142,
         "Kind": "Components.ChildContent",
         "Name": "voxel.Components.Layout.MainLayout.Body",
         "AssemblyName": "voxel",
@@ -615,7 +171,7 @@
         }
       },
       {
-        "HashCode": 1744387087,
+        "HashCode": 1302471452,
         "Kind": "Components.ChildContent",
         "Name": "voxel.Components.Layout.MainLayout.Body",
         "AssemblyName": "voxel",
@@ -637,81 +193,525 @@
         }
       },
       {
-        "HashCode": 441802660,
+        "HashCode": 1739105361,
         "Kind": "Components.Component",
-        "Name": "voxel.Components.Layout.Footer",
+        "Name": "voxel.Components.Layout.NavMenu",
         "AssemblyName": "voxel",
         "CaseSensitive": true,
         "TagMatchingRules": [
           {
-            "TagName": "Footer"
+            "TagName": "NavMenu"
           }
         ],
         "Metadata": {
-          "Common.TypeName": "voxel.Components.Layout.Footer",
-          "Common.TypeNameIdentifier": "Footer",
+          "Common.TypeName": "voxel.Components.Layout.NavMenu",
+          "Common.TypeNameIdentifier": "NavMenu",
           "Common.TypeNamespace": "voxel.Components.Layout",
           "Runtime.Name": "Components.IComponent"
         }
       },
       {
-        "HashCode": -1875624176,
+        "HashCode": -2100334668,
         "Kind": "Components.Component",
-        "Name": "voxel.Components.Layout.Footer",
+        "Name": "voxel.Components.Layout.NavMenu",
         "AssemblyName": "voxel",
         "CaseSensitive": true,
         "TagMatchingRules": [
           {
-            "TagName": "voxel.Components.Layout.Footer"
+            "TagName": "voxel.Components.Layout.NavMenu"
           }
         ],
         "Metadata": {
-          "Common.TypeName": "voxel.Components.Layout.Footer",
-          "Common.TypeNameIdentifier": "Footer",
+          "Common.TypeName": "voxel.Components.Layout.NavMenu",
+          "Common.TypeNameIdentifier": "NavMenu",
           "Common.TypeNamespace": "voxel.Components.Layout",
           "Components.NameMatch": "Components.FullyQualifiedNameMatch",
           "Runtime.Name": "Components.IComponent"
         }
       },
       {
-        "HashCode": 1754721501,
+        "HashCode": 131182938,
         "Kind": "Components.Component",
-        "Name": "voxel.Components.App",
+        "Name": "voxel.Components.Layout.ReconnectModal",
         "AssemblyName": "voxel",
         "CaseSensitive": true,
         "TagMatchingRules": [
           {
-            "TagName": "App"
+            "TagName": "ReconnectModal"
           }
         ],
         "Metadata": {
-          "Common.TypeName": "voxel.Components.App",
-          "Common.TypeNameIdentifier": "App",
-          "Common.TypeNamespace": "voxel.Components",
+          "Common.TypeName": "voxel.Components.Layout.ReconnectModal",
+          "Common.TypeNameIdentifier": "ReconnectModal",
+          "Common.TypeNamespace": "voxel.Components.Layout",
           "Runtime.Name": "Components.IComponent"
         }
       },
       {
-        "HashCode": -2002616199,
+        "HashCode": -1032530723,
         "Kind": "Components.Component",
-        "Name": "voxel.Components.App",
+        "Name": "voxel.Components.Layout.ReconnectModal",
         "AssemblyName": "voxel",
         "CaseSensitive": true,
         "TagMatchingRules": [
           {
-            "TagName": "voxel.Components.App"
+            "TagName": "voxel.Components.Layout.ReconnectModal"
           }
         ],
         "Metadata": {
-          "Common.TypeName": "voxel.Components.App",
-          "Common.TypeNameIdentifier": "App",
-          "Common.TypeNamespace": "voxel.Components",
+          "Common.TypeName": "voxel.Components.Layout.ReconnectModal",
+          "Common.TypeNameIdentifier": "ReconnectModal",
+          "Common.TypeNamespace": "voxel.Components.Layout",
           "Components.NameMatch": "Components.FullyQualifiedNameMatch",
           "Runtime.Name": "Components.IComponent"
         }
       },
       {
-        "HashCode": 1903620132,
+        "HashCode": 1228797193,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Layout.Navbar",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Navbar"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Layout.Navbar",
+          "Common.TypeNameIdentifier": "Navbar",
+          "Common.TypeNamespace": "voxel.Components.Layout",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1226737691,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Layout.Navbar",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Layout.Navbar"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Layout.Navbar",
+          "Common.TypeNameIdentifier": "Navbar",
+          "Common.TypeNamespace": "voxel.Components.Layout",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1486199819,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Counter",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Counter"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Counter",
+          "Common.TypeNameIdentifier": "Counter",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -2087431,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Counter",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Counter"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Counter",
+          "Common.TypeNameIdentifier": "Counter",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -1078786535,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Error",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Error"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Error",
+          "Common.TypeNameIdentifier": "Error",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1872187049,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Error",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Error"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Error",
+          "Common.TypeNameIdentifier": "Error",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1056953612,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Home",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Home"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Home",
+          "Common.TypeNameIdentifier": "Home",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1338339608,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Home",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Home"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Home",
+          "Common.TypeNameIdentifier": "Home",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 40066050,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.NotFound",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "NotFound"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.NotFound",
+          "Common.TypeNameIdentifier": "NotFound",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1761145297,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.NotFound",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.NotFound"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.NotFound",
+          "Common.TypeNameIdentifier": "NotFound",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -874401526,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page1ProteinAnalysis",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Page1ProteinAnalysis"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page1ProteinAnalysis",
+          "Common.TypeNameIdentifier": "Page1ProteinAnalysis",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -601362360,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page1ProteinAnalysis",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Page1ProteinAnalysis"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page1ProteinAnalysis",
+          "Common.TypeNameIdentifier": "Page1ProteinAnalysis",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1582861282,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page2EpitopeGeneration",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Page2EpitopeGeneration"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page2EpitopeGeneration",
+          "Common.TypeNameIdentifier": "Page2EpitopeGeneration",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 116791348,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page2EpitopeGeneration",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Page2EpitopeGeneration"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page2EpitopeGeneration",
+          "Common.TypeNameIdentifier": "Page2EpitopeGeneration",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -415488740,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page3MhcFiltering",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Page3MhcFiltering"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page3MhcFiltering",
+          "Common.TypeNameIdentifier": "Page3MhcFiltering",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 915512020,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page3MhcFiltering",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Page3MhcFiltering"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page3MhcFiltering",
+          "Common.TypeNameIdentifier": "Page3MhcFiltering",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 823101668,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page4VaccineBuilder",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Page4VaccineBuilder"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page4VaccineBuilder",
+          "Common.TypeNameIdentifier": "Page4VaccineBuilder",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 91494626,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page4VaccineBuilder",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Page4VaccineBuilder"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page4VaccineBuilder",
+          "Common.TypeNameIdentifier": "Page4VaccineBuilder",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1393182951,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page5PopulationCoverage",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Page5PopulationCoverage"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page5PopulationCoverage",
+          "Common.TypeNameIdentifier": "Page5PopulationCoverage",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -297002947,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page5PopulationCoverage",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Page5PopulationCoverage"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page5PopulationCoverage",
+          "Common.TypeNameIdentifier": "Page5PopulationCoverage",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 401923605,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page6ImmuneSimulation",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Page6ImmuneSimulation"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page6ImmuneSimulation",
+          "Common.TypeNameIdentifier": "Page6ImmuneSimulation",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 365721280,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Page6ImmuneSimulation",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Page6ImmuneSimulation"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Page6ImmuneSimulation",
+          "Common.TypeNameIdentifier": "Page6ImmuneSimulation",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 280986447,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Weather",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "Weather"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Weather",
+          "Common.TypeNameIdentifier": "Weather",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 245519361,
+        "Kind": "Components.Component",
+        "Name": "voxel.Components.Pages.Weather",
+        "AssemblyName": "voxel",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "voxel.Components.Pages.Weather"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "voxel.Components.Pages.Weather",
+          "Common.TypeNameIdentifier": "Weather",
+          "Common.TypeNamespace": "voxel.Components.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": 1215282296,
         "Kind": "Components.Component",
         "Name": "voxel.Components.Routes",
         "AssemblyName": "voxel",
@@ -729,7 +729,7 @@
         }
       },
       {
-        "HashCode": 584541463,
+        "HashCode": 1121217297,
         "Kind": "Components.Component",
         "Name": "voxel.Components.Routes",
         "AssemblyName": "voxel",
@@ -748,7 +748,7 @@
         }
       },
       {
-        "HashCode": -580621511,
+        "HashCode": -1441384103,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -832,7 +832,7 @@
         }
       },
       {
-        "HashCode": 1723924483,
+        "HashCode": 825765850,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -917,7 +917,7 @@
         }
       },
       {
-        "HashCode": -1268436263,
+        "HashCode": 1757290287,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.NotAuthorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -950,7 +950,7 @@
         }
       },
       {
-        "HashCode": -673238246,
+        "HashCode": -236715608,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.NotAuthorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -984,7 +984,7 @@
         }
       },
       {
-        "HashCode": 2074152507,
+        "HashCode": -1183243622,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.Authorizing",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1005,7 +1005,7 @@
         }
       },
       {
-        "HashCode": -1530397099,
+        "HashCode": -343409755,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.Authorizing",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1027,7 +1027,7 @@
         }
       },
       {
-        "HashCode": 23027669,
+        "HashCode": -961209704,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1132,7 +1132,7 @@
         }
       },
       {
-        "HashCode": -2143350822,
+        "HashCode": -65341470,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1238,7 +1238,7 @@
         }
       },
       {
-        "HashCode": -546883905,
+        "HashCode": 1253590582,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1271,7 +1271,7 @@
         }
       },
       {
-        "HashCode": -1457845664,
+        "HashCode": 2024508946,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1305,7 +1305,7 @@
         }
       },
       {
-        "HashCode": 88554713,
+        "HashCode": 463744867,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.NotAuthorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1338,7 +1338,7 @@
         }
       },
       {
-        "HashCode": 984158267,
+        "HashCode": -1915505769,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.NotAuthorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1372,7 +1372,7 @@
         }
       },
       {
-        "HashCode": 363054706,
+        "HashCode": -249580674,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Authorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1405,7 +1405,7 @@
         }
       },
       {
-        "HashCode": 811917651,
+        "HashCode": -767447315,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Authorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1439,7 +1439,7 @@
         }
       },
       {
-        "HashCode": 1182535456,
+        "HashCode": -1235217000,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Authorizing",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1460,7 +1460,7 @@
         }
       },
       {
-        "HashCode": 2047455838,
+        "HashCode": 113899187,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Authorizing",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1482,7 +1482,7 @@
         }
       },
       {
-        "HashCode": 1078453524,
+        "HashCode": 1389745689,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1513,7 +1513,7 @@
         }
       },
       {
-        "HashCode": -798353891,
+        "HashCode": -668072295,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1545,7 +1545,7 @@
         }
       },
       {
-        "HashCode": 1415342778,
+        "HashCode": -1863719925,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1566,7 +1566,7 @@
         }
       },
       {
-        "HashCode": -1297718502,
+        "HashCode": -1708457257,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1588,7 +1588,7 @@
         }
       },
       {
-        "HashCode": -1406143413,
+        "HashCode": -1902765897,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1663,7 +1663,7 @@
         }
       },
       {
-        "HashCode": -632180895,
+        "HashCode": 1881758039,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1739,7 +1739,7 @@
         }
       },
       {
-        "HashCode": 1338821077,
+        "HashCode": -1150209145,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1760,7 +1760,7 @@
         }
       },
       {
-        "HashCode": 536348428,
+        "HashCode": -2125995704,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1782,7 +1782,7 @@
         }
       },
       {
-        "HashCode": 536647348,
+        "HashCode": 665130764,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.DynamicComponent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1824,7 +1824,7 @@
         }
       },
       {
-        "HashCode": -1544060112,
+        "HashCode": 721741055,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.DynamicComponent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1867,7 +1867,7 @@
         }
       },
       {
-        "HashCode": 554759209,
+        "HashCode": -1557516356,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.LayoutView",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1909,7 +1909,7 @@
         }
       },
       {
-        "HashCode": 1703040982,
+        "HashCode": 1029875696,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.LayoutView",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1952,7 +1952,7 @@
         }
       },
       {
-        "HashCode": 1235940956,
+        "HashCode": -649353388,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.LayoutView.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1973,7 +1973,7 @@
         }
       },
       {
-        "HashCode": -144747436,
+        "HashCode": -569733506,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.LayoutView.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1995,7 +1995,7 @@
         }
       },
       {
-        "HashCode": -440871386,
+        "HashCode": -1993262522,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.RouteView",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2037,7 +2037,7 @@
         }
       },
       {
-        "HashCode": -1829875821,
+        "HashCode": -376472501,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.RouteView",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2080,7 +2080,7 @@
         }
       },
       {
-        "HashCode": -696708620,
+        "HashCode": -1598482033,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2197,7 +2197,7 @@
         }
       },
       {
-        "HashCode": 1065261419,
+        "HashCode": -449145196,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2315,7 +2315,7 @@
         }
       },
       {
-        "HashCode": 805204116,
+        "HashCode": -1203843898,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.NotFound",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2336,7 +2336,7 @@
         }
       },
       {
-        "HashCode": 704026754,
+        "HashCode": -2168741,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.NotFound",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2358,7 +2358,7 @@
         }
       },
       {
-        "HashCode": -928920592,
+        "HashCode": -1359641074,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.Found",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2391,7 +2391,7 @@
         }
       },
       {
-        "HashCode": 695714286,
+        "HashCode": -1400972783,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.Found",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2425,7 +2425,7 @@
         }
       },
       {
-        "HashCode": -511387323,
+        "HashCode": -402167320,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.Navigating",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2446,7 +2446,7 @@
         }
       },
       {
-        "HashCode": 864821408,
+        "HashCode": -1834881666,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.Navigating",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2468,7 +2468,7 @@
         }
       },
       {
-        "HashCode": -1158051256,
+        "HashCode": -901564830,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2520,7 +2520,7 @@
         }
       },
       {
-        "HashCode": -791459994,
+        "HashCode": 1073777482,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2573,7 +2573,7 @@
         }
       },
       {
-        "HashCode": 966825105,
+        "HashCode": 250592853,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionContent.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2594,7 +2594,7 @@
         }
       },
       {
-        "HashCode": -876253943,
+        "HashCode": 1373198421,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionContent.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2616,7 +2616,7 @@
         }
       },
       {
-        "HashCode": -241643441,
+        "HashCode": -909101206,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionOutlet",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2657,7 +2657,7 @@
         }
       },
       {
-        "HashCode": -646903265,
+        "HashCode": 691698902,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionOutlet",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2699,7 +2699,7 @@
         }
       },
       {
-        "HashCode": 585046839,
+        "HashCode": -2034051640,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.ImportMap",
         "AssemblyName": "Microsoft.AspNetCore.Components.Endpoints",
@@ -2740,7 +2740,7 @@
         }
       },
       {
-        "HashCode": -1641007210,
+        "HashCode": -1327118436,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.ImportMap",
         "AssemblyName": "Microsoft.AspNetCore.Components.Endpoints",
@@ -2782,7 +2782,7 @@
         }
       },
       {
-        "HashCode": -1661366453,
+        "HashCode": 574239417,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.ResourcePreloader",
         "AssemblyName": "Microsoft.AspNetCore.Components.Endpoints",
@@ -2801,7 +2801,7 @@
         }
       },
       {
-        "HashCode": -958661468,
+        "HashCode": -902847344,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.ResourcePreloader",
         "AssemblyName": "Microsoft.AspNetCore.Components.Endpoints",
@@ -2821,7 +2821,7 @@
         }
       },
       {
-        "HashCode": -284210960,
+        "HashCode": 763006621,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.DataAnnotationsValidator",
         "AssemblyName": "Microsoft.AspNetCore.Components.Forms",
@@ -2840,7 +2840,7 @@
         }
       },
       {
-        "HashCode": 300962065,
+        "HashCode": 642446102,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.DataAnnotationsValidator",
         "AssemblyName": "Microsoft.AspNetCore.Components.Forms",
@@ -2860,7 +2860,7 @@
         }
       },
       {
-        "HashCode": -267034387,
+        "HashCode": 1970474816,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.AntiforgeryToken",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2879,7 +2879,7 @@
         }
       },
       {
-        "HashCode": -1280191822,
+        "HashCode": 1181563297,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.AntiforgeryToken",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2899,7 +2899,7 @@
         }
       },
       {
-        "HashCode": 1233602789,
+        "HashCode": -1705568671,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.EditForm",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3024,7 +3024,7 @@
         }
       },
       {
-        "HashCode": -1590622956,
+        "HashCode": -1055951048,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.EditForm",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3150,7 +3150,7 @@
         }
       },
       {
-        "HashCode": -1396971658,
+        "HashCode": 1181800357,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.EditForm.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3183,7 +3183,7 @@
         }
       },
       {
-        "HashCode": -2104280612,
+        "HashCode": -1874724572,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.EditForm.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3217,7 +3217,7 @@
         }
       },
       {
-        "HashCode": 470473001,
+        "HashCode": 1150765100,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputCheckbox",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3289,7 +3289,7 @@
         }
       },
       {
-        "HashCode": 2145098122,
+        "HashCode": -1924907384,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputCheckbox",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3362,7 +3362,7 @@
         }
       },
       {
-        "HashCode": 169636017,
+        "HashCode": 438630191,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputDate<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3470,7 +3470,7 @@
         }
       },
       {
-        "HashCode": 547328082,
+        "HashCode": 965951524,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputDate<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3579,7 +3579,7 @@
         }
       },
       {
-        "HashCode": 2100533926,
+        "HashCode": -1556800434,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputFile",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3621,7 +3621,7 @@
         }
       },
       {
-        "HashCode": 1934288523,
+        "HashCode": 1133938502,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputFile",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3664,7 +3664,7 @@
         }
       },
       {
-        "HashCode": -877624069,
+        "HashCode": -614727654,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputHidden",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3736,7 +3736,7 @@
         }
       },
       {
-        "HashCode": 885107903,
+        "HashCode": -1599684299,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputHidden",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3809,7 +3809,7 @@
         }
       },
       {
-        "HashCode": 838424469,
+        "HashCode": -995817689,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputNumber<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3906,7 +3906,7 @@
         }
       },
       {
-        "HashCode": -1259981172,
+        "HashCode": 962806308,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputNumber<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4004,7 +4004,7 @@
         }
       },
       {
-        "HashCode": -716751963,
+        "HashCode": 34640637,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadio<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4068,7 +4068,7 @@
         }
       },
       {
-        "HashCode": 248773970,
+        "HashCode": -950869002,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadio<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4133,7 +4133,7 @@
         }
       },
       {
-        "HashCode": 2081755579,
+        "HashCode": -997502993,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4241,7 +4241,7 @@
         }
       },
       {
-        "HashCode": 72499189,
+        "HashCode": 403690272,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4350,7 +4350,7 @@
         }
       },
       {
-        "HashCode": 1885580931,
+        "HashCode": -307312416,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4371,7 +4371,7 @@
         }
       },
       {
-        "HashCode": -1540399309,
+        "HashCode": 231058400,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4393,7 +4393,7 @@
         }
       },
       {
-        "HashCode": 1672486520,
+        "HashCode": -424106608,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4491,7 +4491,7 @@
         }
       },
       {
-        "HashCode": 2015260294,
+        "HashCode": 1003564343,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4590,7 +4590,7 @@
         }
       },
       {
-        "HashCode": -243416059,
+        "HashCode": 481255906,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4611,7 +4611,7 @@
         }
       },
       {
-        "HashCode": -1648905511,
+        "HashCode": 626357813,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4633,7 +4633,7 @@
         }
       },
       {
-        "HashCode": -363751167,
+        "HashCode": -1260249094,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputText",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4705,7 +4705,7 @@
         }
       },
       {
-        "HashCode": 1089293076,
+        "HashCode": 230205555,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputText",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4778,7 +4778,7 @@
         }
       },
       {
-        "HashCode": -89125749,
+        "HashCode": 1114389565,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputTextArea",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4850,7 +4850,7 @@
         }
       },
       {
-        "HashCode": 748718442,
+        "HashCode": 2116151130,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputTextArea",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4923,7 +4923,7 @@
         }
       },
       {
-        "HashCode": -1870496507,
+        "HashCode": 217331359,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.FormMappingScope",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4976,7 +4976,7 @@
         }
       },
       {
-        "HashCode": 882934335,
+        "HashCode": 2117347064,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.FormMappingScope",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5030,7 +5030,7 @@
         }
       },
       {
-        "HashCode": -2101255744,
+        "HashCode": 1486442687,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.FormMappingScope.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5063,7 +5063,7 @@
         }
       },
       {
-        "HashCode": -325653890,
+        "HashCode": 1497113232,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.FormMappingScope.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5097,7 +5097,7 @@
         }
       },
       {
-        "HashCode": -585569179,
+        "HashCode": -752326405,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.ValidationMessage<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5151,7 +5151,7 @@
         }
       },
       {
-        "HashCode": -2020109240,
+        "HashCode": -291692486,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.ValidationMessage<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5206,7 +5206,7 @@
         }
       },
       {
-        "HashCode": -74753738,
+        "HashCode": -948717163,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.ValidationSummary",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5247,7 +5247,7 @@
         }
       },
       {
-        "HashCode": 2103866805,
+        "HashCode": -1107688850,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.ValidationSummary",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5289,7 +5289,7 @@
         }
       },
       {
-        "HashCode": 2010456915,
+        "HashCode": -499204058,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5330,7 +5330,7 @@
         }
       },
       {
-        "HashCode": 1760124709,
+        "HashCode": 166348549,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5372,7 +5372,7 @@
         }
       },
       {
-        "HashCode": 580376580,
+        "HashCode": -2114405574,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavigationLock",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5414,7 +5414,7 @@
         }
       },
       {
-        "HashCode": 1424765017,
+        "HashCode": 192344102,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavigationLock",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5457,7 +5457,7 @@
         }
       },
       {
-        "HashCode": -1124850235,
+        "HashCode": -1281797270,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavLink",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5520,7 +5520,7 @@
         }
       },
       {
-        "HashCode": -283137978,
+        "HashCode": 420812856,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavLink",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5584,7 +5584,7 @@
         }
       },
       {
-        "HashCode": 484396456,
+        "HashCode": 129448879,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavLink.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5605,7 +5605,7 @@
         }
       },
       {
-        "HashCode": -20493494,
+        "HashCode": -744814278,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavLink.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5627,7 +5627,7 @@
         }
       },
       {
-        "HashCode": 647789398,
+        "HashCode": 1173990496,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5659,7 +5659,7 @@
         }
       },
       {
-        "HashCode": 1180250770,
+        "HashCode": -1327644160,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5692,7 +5692,7 @@
         }
       },
       {
-        "HashCode": 367678507,
+        "HashCode": 860820223,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadContent.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5713,7 +5713,7 @@
         }
       },
       {
-        "HashCode": 730740141,
+        "HashCode": -365243528,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadContent.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5735,7 +5735,7 @@
         }
       },
       {
-        "HashCode": -90013276,
+        "HashCode": 1506045182,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadOutlet",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5754,7 +5754,7 @@
         }
       },
       {
-        "HashCode": -948845010,
+        "HashCode": 308154988,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadOutlet",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5774,7 +5774,7 @@
         }
       },
       {
-        "HashCode": -459120079,
+        "HashCode": 1892197186,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.PageTitle",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5806,7 +5806,7 @@
         }
       },
       {
-        "HashCode": -843161769,
+        "HashCode": 497717359,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.PageTitle",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5839,7 +5839,7 @@
         }
       },
       {
-        "HashCode": 1612754273,
+        "HashCode": 1249416635,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.PageTitle.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5860,7 +5860,7 @@
         }
       },
       {
-        "HashCode": -2107611630,
+        "HashCode": 1680989422,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.PageTitle.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5882,7 +5882,7 @@
         }
       },
       {
-        "HashCode": -1799553366,
+        "HashCode": -2026941361,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5945,7 +5945,7 @@
         }
       },
       {
-        "HashCode": 1779387982,
+        "HashCode": -1549211564,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6009,7 +6009,7 @@
         }
       },
       {
-        "HashCode": 1853205450,
+        "HashCode": -1534606246,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6030,7 +6030,7 @@
         }
       },
       {
-        "HashCode": 1658922361,
+        "HashCode": 134986537,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6052,7 +6052,7 @@
         }
       },
       {
-        "HashCode": -562777299,
+        "HashCode": 839127319,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary.ErrorContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6085,7 +6085,7 @@
         }
       },
       {
-        "HashCode": -645829142,
+        "HashCode": 831427926,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary.ErrorContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6119,7 +6119,7 @@
         }
       },
       {
-        "HashCode": -81945781,
+        "HashCode": 298879847,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6272,7 +6272,7 @@
         }
       },
       {
-        "HashCode": -504842651,
+        "HashCode": -508847319,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6426,7 +6426,7 @@
         }
       },
       {
-        "HashCode": -1832119708,
+        "HashCode": -909969521,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6459,7 +6459,7 @@
         }
       },
       {
-        "HashCode": 302137789,
+        "HashCode": -1276969038,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6493,7 +6493,7 @@
         }
       },
       {
-        "HashCode": 1063811048,
+        "HashCode": 531153439,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.ItemContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6526,7 +6526,7 @@
         }
       },
       {
-        "HashCode": -1372345592,
+        "HashCode": 2079325869,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.ItemContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6560,7 +6560,7 @@
         }
       },
       {
-        "HashCode": -409423920,
+        "HashCode": 670052693,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.Placeholder",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6593,7 +6593,7 @@
         }
       },
       {
-        "HashCode": -1934314139,
+        "HashCode": -775801016,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.Placeholder",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6627,7 +6627,7 @@
         }
       },
       {
-        "HashCode": -137359048,
+        "HashCode": -384505510,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.EmptyContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6648,7 +6648,7 @@
         }
       },
       {
-        "HashCode": 747353020,
+        "HashCode": 407527628,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.EmptyContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6670,7 +6670,7 @@
         }
       },
       {
-        "HashCode": 1485327460,
+        "HashCode": -250678288,
         "Kind": "Components.EventHandler",
         "Name": "onfocus",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6753,7 +6753,7 @@
         }
       },
       {
-        "HashCode": 1105356227,
+        "HashCode": 917696328,
         "Kind": "Components.EventHandler",
         "Name": "onblur",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6836,7 +6836,7 @@
         }
       },
       {
-        "HashCode": 2006925401,
+        "HashCode": -1977147696,
         "Kind": "Components.EventHandler",
         "Name": "onfocusin",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6919,7 +6919,7 @@
         }
       },
       {
-        "HashCode": -2052025077,
+        "HashCode": 1350729924,
         "Kind": "Components.EventHandler",
         "Name": "onfocusout",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7002,7 +7002,7 @@
         }
       },
       {
-        "HashCode": -252314991,
+        "HashCode": -798776853,
         "Kind": "Components.EventHandler",
         "Name": "onmouseover",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7085,7 +7085,7 @@
         }
       },
       {
-        "HashCode": -885834537,
+        "HashCode": -27550443,
         "Kind": "Components.EventHandler",
         "Name": "onmouseout",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7168,7 +7168,7 @@
         }
       },
       {
-        "HashCode": 1342767876,
+        "HashCode": -712948969,
         "Kind": "Components.EventHandler",
         "Name": "onmouseleave",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7251,7 +7251,7 @@
         }
       },
       {
-        "HashCode": -1020963031,
+        "HashCode": -1734778453,
         "Kind": "Components.EventHandler",
         "Name": "onmouseenter",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7334,7 +7334,7 @@
         }
       },
       {
-        "HashCode": -499594281,
+        "HashCode": -720797194,
         "Kind": "Components.EventHandler",
         "Name": "onmousemove",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7417,7 +7417,7 @@
         }
       },
       {
-        "HashCode": -1952015461,
+        "HashCode": 52144969,
         "Kind": "Components.EventHandler",
         "Name": "onmousedown",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7500,7 +7500,7 @@
         }
       },
       {
-        "HashCode": 653631270,
+        "HashCode": -93953377,
         "Kind": "Components.EventHandler",
         "Name": "onmouseup",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7583,7 +7583,7 @@
         }
       },
       {
-        "HashCode": -730969310,
+        "HashCode": -1953383494,
         "Kind": "Components.EventHandler",
         "Name": "onclick",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7666,7 +7666,7 @@
         }
       },
       {
-        "HashCode": 109830650,
+        "HashCode": -667963515,
         "Kind": "Components.EventHandler",
         "Name": "ondblclick",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7749,7 +7749,7 @@
         }
       },
       {
-        "HashCode": 1392174223,
+        "HashCode": -155948994,
         "Kind": "Components.EventHandler",
         "Name": "onwheel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7832,7 +7832,7 @@
         }
       },
       {
-        "HashCode": -122367498,
+        "HashCode": 1846325816,
         "Kind": "Components.EventHandler",
         "Name": "onmousewheel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7915,7 +7915,7 @@
         }
       },
       {
-        "HashCode": 2085894125,
+        "HashCode": -1710558124,
         "Kind": "Components.EventHandler",
         "Name": "oncontextmenu",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7998,7 +7998,7 @@
         }
       },
       {
-        "HashCode": 1003081382,
+        "HashCode": 1530294692,
         "Kind": "Components.EventHandler",
         "Name": "ondrag",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8081,7 +8081,7 @@
         }
       },
       {
-        "HashCode": 1561809511,
+        "HashCode": -105003278,
         "Kind": "Components.EventHandler",
         "Name": "ondragend",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8164,7 +8164,7 @@
         }
       },
       {
-        "HashCode": 1293822055,
+        "HashCode": 1949975596,
         "Kind": "Components.EventHandler",
         "Name": "ondragenter",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8247,7 +8247,7 @@
         }
       },
       {
-        "HashCode": 1778965101,
+        "HashCode": -1837614289,
         "Kind": "Components.EventHandler",
         "Name": "ondragleave",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8330,7 +8330,7 @@
         }
       },
       {
-        "HashCode": -1629840855,
+        "HashCode": 211305802,
         "Kind": "Components.EventHandler",
         "Name": "ondragover",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8413,7 +8413,7 @@
         }
       },
       {
-        "HashCode": -1255488265,
+        "HashCode": -1590178958,
         "Kind": "Components.EventHandler",
         "Name": "ondragstart",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8496,7 +8496,7 @@
         }
       },
       {
-        "HashCode": 1763215524,
+        "HashCode": -433817534,
         "Kind": "Components.EventHandler",
         "Name": "ondrop",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8579,7 +8579,7 @@
         }
       },
       {
-        "HashCode": -383579211,
+        "HashCode": 1757767998,
         "Kind": "Components.EventHandler",
         "Name": "onkeydown",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8662,7 +8662,7 @@
         }
       },
       {
-        "HashCode": -876232615,
+        "HashCode": 1670056943,
         "Kind": "Components.EventHandler",
         "Name": "onkeyup",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8745,7 +8745,7 @@
         }
       },
       {
-        "HashCode": -1820264963,
+        "HashCode": 1101459747,
         "Kind": "Components.EventHandler",
         "Name": "onkeypress",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8828,7 +8828,7 @@
         }
       },
       {
-        "HashCode": 1738350241,
+        "HashCode": -1834390735,
         "Kind": "Components.EventHandler",
         "Name": "onchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8911,7 +8911,7 @@
         }
       },
       {
-        "HashCode": -1844041904,
+        "HashCode": -852345039,
         "Kind": "Components.EventHandler",
         "Name": "oninput",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8994,7 +8994,7 @@
         }
       },
       {
-        "HashCode": 525602585,
+        "HashCode": 1100021517,
         "Kind": "Components.EventHandler",
         "Name": "oninvalid",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9077,7 +9077,7 @@
         }
       },
       {
-        "HashCode": -2023023869,
+        "HashCode": 11850207,
         "Kind": "Components.EventHandler",
         "Name": "onreset",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9160,7 +9160,7 @@
         }
       },
       {
-        "HashCode": 1658046354,
+        "HashCode": 2068586282,
         "Kind": "Components.EventHandler",
         "Name": "onselect",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9243,7 +9243,7 @@
         }
       },
       {
-        "HashCode": 331706088,
+        "HashCode": 484336501,
         "Kind": "Components.EventHandler",
         "Name": "onselectstart",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9326,7 +9326,7 @@
         }
       },
       {
-        "HashCode": -38180450,
+        "HashCode": -393229757,
         "Kind": "Components.EventHandler",
         "Name": "onselectionchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9409,7 +9409,7 @@
         }
       },
       {
-        "HashCode": -792563809,
+        "HashCode": 371228586,
         "Kind": "Components.EventHandler",
         "Name": "onsubmit",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9492,7 +9492,7 @@
         }
       },
       {
-        "HashCode": 677583459,
+        "HashCode": -558629318,
         "Kind": "Components.EventHandler",
         "Name": "onbeforecopy",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9575,7 +9575,7 @@
         }
       },
       {
-        "HashCode": 859453784,
+        "HashCode": 1683365751,
         "Kind": "Components.EventHandler",
         "Name": "onbeforecut",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9658,7 +9658,7 @@
         }
       },
       {
-        "HashCode": 717522074,
+        "HashCode": -1716309502,
         "Kind": "Components.EventHandler",
         "Name": "onbeforepaste",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9741,7 +9741,7 @@
         }
       },
       {
-        "HashCode": -1380755236,
+        "HashCode": 897352747,
         "Kind": "Components.EventHandler",
         "Name": "oncopy",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9824,7 +9824,7 @@
         }
       },
       {
-        "HashCode": -381420646,
+        "HashCode": -483374323,
         "Kind": "Components.EventHandler",
         "Name": "oncut",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9907,7 +9907,7 @@
         }
       },
       {
-        "HashCode": -1928284107,
+        "HashCode": -544760497,
         "Kind": "Components.EventHandler",
         "Name": "onpaste",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9990,7 +9990,7 @@
         }
       },
       {
-        "HashCode": -1492677539,
+        "HashCode": -1722475132,
         "Kind": "Components.EventHandler",
         "Name": "ontouchcancel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10073,7 +10073,7 @@
         }
       },
       {
-        "HashCode": 380144593,
+        "HashCode": -941174470,
         "Kind": "Components.EventHandler",
         "Name": "ontouchend",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10156,7 +10156,7 @@
         }
       },
       {
-        "HashCode": -1234660219,
+        "HashCode": 354670768,
         "Kind": "Components.EventHandler",
         "Name": "ontouchmove",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10239,7 +10239,7 @@
         }
       },
       {
-        "HashCode": 907823234,
+        "HashCode": -1927929616,
         "Kind": "Components.EventHandler",
         "Name": "ontouchstart",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10322,7 +10322,7 @@
         }
       },
       {
-        "HashCode": -330475002,
+        "HashCode": -1663039241,
         "Kind": "Components.EventHandler",
         "Name": "ontouchenter",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10405,7 +10405,7 @@
         }
       },
       {
-        "HashCode": -1891045495,
+        "HashCode": 211578826,
         "Kind": "Components.EventHandler",
         "Name": "ontouchleave",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10488,7 +10488,7 @@
         }
       },
       {
-        "HashCode": 328820253,
+        "HashCode": -1961252562,
         "Kind": "Components.EventHandler",
         "Name": "ongotpointercapture",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10571,7 +10571,7 @@
         }
       },
       {
-        "HashCode": 1414195785,
+        "HashCode": 676934815,
         "Kind": "Components.EventHandler",
         "Name": "onlostpointercapture",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10654,7 +10654,7 @@
         }
       },
       {
-        "HashCode": 1177051188,
+        "HashCode": -649751475,
         "Kind": "Components.EventHandler",
         "Name": "onpointercancel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10737,7 +10737,7 @@
         }
       },
       {
-        "HashCode": 1224948676,
+        "HashCode": -687782782,
         "Kind": "Components.EventHandler",
         "Name": "onpointerdown",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10820,7 +10820,7 @@
         }
       },
       {
-        "HashCode": -518448262,
+        "HashCode": -1929577168,
         "Kind": "Components.EventHandler",
         "Name": "onpointerenter",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10903,7 +10903,7 @@
         }
       },
       {
-        "HashCode": -1590619519,
+        "HashCode": 1311575898,
         "Kind": "Components.EventHandler",
         "Name": "onpointerleave",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10986,7 +10986,7 @@
         }
       },
       {
-        "HashCode": 1576614833,
+        "HashCode": -1307456741,
         "Kind": "Components.EventHandler",
         "Name": "onpointermove",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11069,7 +11069,7 @@
         }
       },
       {
-        "HashCode": 340758580,
+        "HashCode": -1535238359,
         "Kind": "Components.EventHandler",
         "Name": "onpointerout",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11152,7 +11152,7 @@
         }
       },
       {
-        "HashCode": -517171097,
+        "HashCode": 144325871,
         "Kind": "Components.EventHandler",
         "Name": "onpointerover",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11235,7 +11235,7 @@
         }
       },
       {
-        "HashCode": -1543450458,
+        "HashCode": 1643445046,
         "Kind": "Components.EventHandler",
         "Name": "onpointerup",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11318,7 +11318,7 @@
         }
       },
       {
-        "HashCode": -466753898,
+        "HashCode": 2144336964,
         "Kind": "Components.EventHandler",
         "Name": "oncanplay",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11401,7 +11401,7 @@
         }
       },
       {
-        "HashCode": -504507952,
+        "HashCode": 2097041662,
         "Kind": "Components.EventHandler",
         "Name": "oncanplaythrough",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11484,7 +11484,7 @@
         }
       },
       {
-        "HashCode": 230177100,
+        "HashCode": -910212379,
         "Kind": "Components.EventHandler",
         "Name": "oncuechange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11567,7 +11567,7 @@
         }
       },
       {
-        "HashCode": -775450153,
+        "HashCode": -1202704822,
         "Kind": "Components.EventHandler",
         "Name": "ondurationchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11650,7 +11650,7 @@
         }
       },
       {
-        "HashCode": 1735640196,
+        "HashCode": 888692033,
         "Kind": "Components.EventHandler",
         "Name": "onemptied",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11733,7 +11733,7 @@
         }
       },
       {
-        "HashCode": 1134060748,
+        "HashCode": 1163122661,
         "Kind": "Components.EventHandler",
         "Name": "onpause",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11816,7 +11816,7 @@
         }
       },
       {
-        "HashCode": -1646614851,
+        "HashCode": 99396652,
         "Kind": "Components.EventHandler",
         "Name": "onplay",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11899,7 +11899,7 @@
         }
       },
       {
-        "HashCode": -2006571347,
+        "HashCode": -816496402,
         "Kind": "Components.EventHandler",
         "Name": "onplaying",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11982,7 +11982,7 @@
         }
       },
       {
-        "HashCode": 27047715,
+        "HashCode": 387265972,
         "Kind": "Components.EventHandler",
         "Name": "onratechange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12065,7 +12065,7 @@
         }
       },
       {
-        "HashCode": 1107566313,
+        "HashCode": 640100380,
         "Kind": "Components.EventHandler",
         "Name": "onseeked",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12148,7 +12148,7 @@
         }
       },
       {
-        "HashCode": -1246951773,
+        "HashCode": -1784222010,
         "Kind": "Components.EventHandler",
         "Name": "onseeking",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12231,7 +12231,7 @@
         }
       },
       {
-        "HashCode": -408836162,
+        "HashCode": -1680975922,
         "Kind": "Components.EventHandler",
         "Name": "onstalled",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12314,7 +12314,7 @@
         }
       },
       {
-        "HashCode": -813482681,
+        "HashCode": 1424312914,
         "Kind": "Components.EventHandler",
         "Name": "onstop",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12397,7 +12397,7 @@
         }
       },
       {
-        "HashCode": -1038435209,
+        "HashCode": 292484356,
         "Kind": "Components.EventHandler",
         "Name": "onsuspend",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12480,7 +12480,7 @@
         }
       },
       {
-        "HashCode": -1179003653,
+        "HashCode": 886730015,
         "Kind": "Components.EventHandler",
         "Name": "ontimeupdate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12563,7 +12563,7 @@
         }
       },
       {
-        "HashCode": 1758225034,
+        "HashCode": 417977971,
         "Kind": "Components.EventHandler",
         "Name": "onvolumechange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12646,7 +12646,7 @@
         }
       },
       {
-        "HashCode": 1585362848,
+        "HashCode": -561659619,
         "Kind": "Components.EventHandler",
         "Name": "onwaiting",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12729,7 +12729,7 @@
         }
       },
       {
-        "HashCode": 875534675,
+        "HashCode": -694873615,
         "Kind": "Components.EventHandler",
         "Name": "onloadstart",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12812,7 +12812,7 @@
         }
       },
       {
-        "HashCode": -1578285065,
+        "HashCode": -1284633728,
         "Kind": "Components.EventHandler",
         "Name": "ontimeout",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12895,7 +12895,7 @@
         }
       },
       {
-        "HashCode": -380510039,
+        "HashCode": -1199160276,
         "Kind": "Components.EventHandler",
         "Name": "onabort",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12978,7 +12978,7 @@
         }
       },
       {
-        "HashCode": -1806218253,
+        "HashCode": 996839841,
         "Kind": "Components.EventHandler",
         "Name": "onload",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13061,7 +13061,7 @@
         }
       },
       {
-        "HashCode": -1073543209,
+        "HashCode": 2081915838,
         "Kind": "Components.EventHandler",
         "Name": "onloadend",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13144,7 +13144,7 @@
         }
       },
       {
-        "HashCode": 655282791,
+        "HashCode": 207173497,
         "Kind": "Components.EventHandler",
         "Name": "onprogress",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13227,7 +13227,7 @@
         }
       },
       {
-        "HashCode": -827851375,
+        "HashCode": -387914290,
         "Kind": "Components.EventHandler",
         "Name": "onerror",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13310,7 +13310,7 @@
         }
       },
       {
-        "HashCode": 31091331,
+        "HashCode": 1429598067,
         "Kind": "Components.EventHandler",
         "Name": "onactivate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13393,7 +13393,7 @@
         }
       },
       {
-        "HashCode": -1746105547,
+        "HashCode": -1923038551,
         "Kind": "Components.EventHandler",
         "Name": "onbeforeactivate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13476,7 +13476,7 @@
         }
       },
       {
-        "HashCode": 1988698024,
+        "HashCode": 1606454113,
         "Kind": "Components.EventHandler",
         "Name": "onbeforedeactivate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13559,7 +13559,7 @@
         }
       },
       {
-        "HashCode": -1145647649,
+        "HashCode": -1009462174,
         "Kind": "Components.EventHandler",
         "Name": "ondeactivate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13642,7 +13642,7 @@
         }
       },
       {
-        "HashCode": 929630982,
+        "HashCode": -968118879,
         "Kind": "Components.EventHandler",
         "Name": "onended",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13725,7 +13725,7 @@
         }
       },
       {
-        "HashCode": -1710756970,
+        "HashCode": -227647111,
         "Kind": "Components.EventHandler",
         "Name": "onfullscreenchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13808,7 +13808,7 @@
         }
       },
       {
-        "HashCode": 1832034486,
+        "HashCode": 1145922741,
         "Kind": "Components.EventHandler",
         "Name": "onfullscreenerror",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13891,7 +13891,7 @@
         }
       },
       {
-        "HashCode": -947242231,
+        "HashCode": 1928689169,
         "Kind": "Components.EventHandler",
         "Name": "onloadeddata",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13974,7 +13974,7 @@
         }
       },
       {
-        "HashCode": 732932197,
+        "HashCode": -661130022,
         "Kind": "Components.EventHandler",
         "Name": "onloadedmetadata",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14057,7 +14057,7 @@
         }
       },
       {
-        "HashCode": -1041815684,
+        "HashCode": -1586354904,
         "Kind": "Components.EventHandler",
         "Name": "onpointerlockchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14140,7 +14140,7 @@
         }
       },
       {
-        "HashCode": 1024122738,
+        "HashCode": 442751992,
         "Kind": "Components.EventHandler",
         "Name": "onpointerlockerror",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14223,7 +14223,7 @@
         }
       },
       {
-        "HashCode": -766036185,
+        "HashCode": 489098253,
         "Kind": "Components.EventHandler",
         "Name": "onreadystatechange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14306,7 +14306,7 @@
         }
       },
       {
-        "HashCode": -948123716,
+        "HashCode": -1992128296,
         "Kind": "Components.EventHandler",
         "Name": "onscroll",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14389,7 +14389,7 @@
         }
       },
       {
-        "HashCode": -1865124342,
+        "HashCode": -549453828,
         "Kind": "Components.EventHandler",
         "Name": "ontoggle",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14472,7 +14472,7 @@
         }
       },
       {
-        "HashCode": -1616112595,
+        "HashCode": 833910322,
         "Kind": "Components.EventHandler",
         "Name": "oncancel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14536,7 +14536,7 @@
         }
       },
       {
-        "HashCode": 2127327511,
+        "HashCode": -1534104983,
         "Kind": "Components.EventHandler",
         "Name": "onclose",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14600,7 +14600,7 @@
         }
       },
       {
-        "HashCode": 1086037208,
+        "HashCode": 85916418,
         "Kind": "Components.Splat",
         "Name": "Attributes",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14639,7 +14639,7 @@
         }
       },
       {
-        "HashCode": 1511444214,
+        "HashCode": -1686461508,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.Razor",
@@ -14956,7 +14956,7 @@
         }
       },
       {
-        "HashCode": -593938138,
+        "HashCode": -1317437302,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.AnchorTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15155,7 +15155,7 @@
         }
       },
       {
-        "HashCode": -1828922068,
+        "HashCode": -1621242787,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.CacheTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15284,7 +15284,7 @@
         }
       },
       {
-        "HashCode": 1822234821,
+        "HashCode": 2140188312,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15341,7 +15341,7 @@
         }
       },
       {
-        "HashCode": 1761986503,
+        "HashCode": -120038649,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.DistributedCacheTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15475,7 +15475,7 @@
         }
       },
       {
-        "HashCode": -1474401674,
+        "HashCode": -2025458146,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.EnvironmentTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15523,7 +15523,7 @@
         }
       },
       {
-        "HashCode": -1942068123,
+        "HashCode": -1205986449,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.FormActionTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15942,7 +15942,7 @@
         }
       },
       {
-        "HashCode": -1381586780,
+        "HashCode": 1801077988,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.FormTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16046,7 +16046,7 @@
         }
       },
       {
-        "HashCode": -1365444270,
+        "HashCode": 2015466139,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ImageTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16094,7 +16094,7 @@
         }
       },
       {
-        "HashCode": -1424543353,
+        "HashCode": -1125442269,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.InputTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16175,7 +16175,7 @@
         }
       },
       {
-        "HashCode": -168548171,
+        "HashCode": -1600887327,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.LabelTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16210,7 +16210,7 @@
         }
       },
       {
-        "HashCode": 1732310917,
+        "HashCode": 1342703024,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.LinkTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16408,7 +16408,7 @@
         }
       },
       {
-        "HashCode": -80449900,
+        "HashCode": 792751827,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.OptionTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16438,7 +16438,7 @@
         }
       },
       {
-        "HashCode": -2000228267,
+        "HashCode": 221241678,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.PartialTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16521,7 +16521,7 @@
         }
       },
       {
-        "HashCode": 822612402,
+        "HashCode": -1888921159,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.PersistComponentStateTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16552,7 +16552,7 @@
         }
       },
       {
-        "HashCode": 1846833298,
+        "HashCode": -152204494,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ScriptTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16741,7 +16741,7 @@
         }
       },
       {
-        "HashCode": 203873272,
+        "HashCode": 1544254723,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.SelectTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16802,7 +16802,7 @@
         }
       },
       {
-        "HashCode": 1284928968,
+        "HashCode": -1341391208,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.TextAreaTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16846,7 +16846,7 @@
         }
       },
       {
-        "HashCode": -734857107,
+        "HashCode": 1049795137,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ValidationMessageTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16881,7 +16881,7 @@
         }
       },
       {
-        "HashCode": 1686900189,
+        "HashCode": -359617704,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ValidationSummaryTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16917,7 +16917,7 @@
         }
       },
       {
-        "HashCode": -270497070,
+        "HashCode": 1126664429,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17013,7 +17013,7 @@
         }
       },
       {
-        "HashCode": 911269669,
+        "HashCode": 725036886,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17135,7 +17135,7 @@
         }
       },
       {
-        "HashCode": 892971010,
+        "HashCode": 683345735,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17257,7 +17257,7 @@
         }
       },
       {
-        "HashCode": 1995574102,
+        "HashCode": -1553296328,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17390,7 +17390,7 @@
         }
       },
       {
-        "HashCode": -966397649,
+        "HashCode": -364138366,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17523,7 +17523,7 @@
         }
       },
       {
-        "HashCode": 2029656089,
+        "HashCode": -417083268,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17656,7 +17656,7 @@
         }
       },
       {
-        "HashCode": 1659235945,
+        "HashCode": 174729635,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17789,7 +17789,7 @@
         }
       },
       {
-        "HashCode": -1774812727,
+        "HashCode": -1477352676,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17922,7 +17922,7 @@
         }
       },
       {
-        "HashCode": -544578206,
+        "HashCode": 2106967134,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18055,7 +18055,7 @@
         }
       },
       {
-        "HashCode": 1910788724,
+        "HashCode": -864607766,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18188,7 +18188,7 @@
         }
       },
       {
-        "HashCode": -385547344,
+        "HashCode": -1200434578,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18321,7 +18321,7 @@
         }
       },
       {
-        "HashCode": 1722155279,
+        "HashCode": 933412099,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18454,7 +18454,7 @@
         }
       },
       {
-        "HashCode": -1482762732,
+        "HashCode": -793145223,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18587,7 +18587,7 @@
         }
       },
       {
-        "HashCode": 674652073,
+        "HashCode": 1531803528,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18720,7 +18720,7 @@
         }
       },
       {
-        "HashCode": -309056263,
+        "HashCode": -1510151331,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18853,7 +18853,7 @@
         }
       },
       {
-        "HashCode": -695813815,
+        "HashCode": 1515004073,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18975,7 +18975,7 @@
         }
       },
       {
-        "HashCode": -2001771118,
+        "HashCode": -692922232,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -19097,7 +19097,7 @@
         }
       },
       {
-        "HashCode": 1806978356,
+        "HashCode": 1930662046,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputCheckbox",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19184,7 +19184,7 @@
         }
       },
       {
-        "HashCode": -119517092,
+        "HashCode": -13005503,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputCheckbox",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19272,7 +19272,7 @@
         }
       },
       {
-        "HashCode": -698646722,
+        "HashCode": -475897165,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputDate<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19359,7 +19359,7 @@
         }
       },
       {
-        "HashCode": -888767684,
+        "HashCode": -107902853,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputDate<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19447,7 +19447,7 @@
         }
       },
       {
-        "HashCode": 2142696853,
+        "HashCode": 1127737477,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputHidden",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19534,7 +19534,7 @@
         }
       },
       {
-        "HashCode": 898962144,
+        "HashCode": -1673771594,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputHidden",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19622,7 +19622,7 @@
         }
       },
       {
-        "HashCode": 263793282,
+        "HashCode": 557227239,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputNumber<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19709,7 +19709,7 @@
         }
       },
       {
-        "HashCode": -1951831255,
+        "HashCode": 1248409952,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputNumber<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19797,7 +19797,7 @@
         }
       },
       {
-        "HashCode": 1976748892,
+        "HashCode": 519892152,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19884,7 +19884,7 @@
         }
       },
       {
-        "HashCode": -1077100395,
+        "HashCode": -285711815,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19972,7 +19972,7 @@
         }
       },
       {
-        "HashCode": 153927103,
+        "HashCode": -1193007491,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -20059,7 +20059,7 @@
         }
       },
       {
-        "HashCode": -1641523082,
+        "HashCode": -1971239332,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -20147,7 +20147,7 @@
         }
       },
       {
-        "HashCode": 233782144,
+        "HashCode": 214048606,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputText",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -20234,7 +20234,7 @@
         }
       },
       {
-        "HashCode": 1372710911,
+        "HashCode": 967770088,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputText",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -20322,7 +20322,7 @@
         }
       },
       {
-        "HashCode": -1260001809,
+        "HashCode": 1712026683,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputTextArea",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -20409,7 +20409,7 @@
         }
       },
       {
-        "HashCode": -374689205,
+        "HashCode": -1417661298,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputTextArea",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -20497,7 +20497,7 @@
         }
       },
       {
-        "HashCode": 2068199283,
+        "HashCode": -316472437,
         "Kind": "Components.Ref",
         "Name": "Ref",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -20536,7 +20536,7 @@
         }
       },
       {
-        "HashCode": -345996803,
+        "HashCode": -541678696,
         "Kind": "Components.Key",
         "Name": "Key",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -20580,68 +20580,8 @@
   "RootNamespace": "voxel",
   "Documents": [
     {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Weather.razor",
-      "TargetPath": "Components\\Pages\\Weather.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Counter.razor",
-      "TargetPath": "Components\\Pages\\Counter.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Layout/NavMenu.razor",
-      "TargetPath": "Components\\Layout\\NavMenu.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page4VaccineBuilder.razor",
-      "TargetPath": "Components\\Pages\\Page4VaccineBuilder.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page2EpitopeGeneration.razor",
-      "TargetPath": "Components\\Pages\\Page2EpitopeGeneration.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Layout/ReconnectModal.razor",
-      "TargetPath": "Components\\Layout\\ReconnectModal.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page3MhcFiltering.razor",
-      "TargetPath": "Components\\Pages\\Page3MhcFiltering.razor",
-      "FileKind": "component"
-    },
-    {
       "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/NotFound.razor",
       "TargetPath": "Components\\Pages\\NotFound.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page5PopulationCoverage.razor",
-      "TargetPath": "Components\\Pages\\Page5PopulationCoverage.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page1ProteinAnalysis.razor",
-      "TargetPath": "Components\\Pages\\Page1ProteinAnalysis.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Error.razor",
-      "TargetPath": "Components\\Pages\\Error.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page6ImmuneSimulation.razor",
-      "TargetPath": "Components\\Pages\\Page6ImmuneSimulation.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Layout/Navbar.razor",
-      "TargetPath": "Components\\Layout\\Navbar.razor",
       "FileKind": "component"
     },
     {
@@ -20650,13 +20590,13 @@
       "FileKind": "component"
     },
     {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/_Imports.razor",
-      "TargetPath": "Components\\_Imports.razor",
-      "FileKind": "componentImport"
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page1ProteinAnalysis.razor",
+      "TargetPath": "Components\\Pages\\Page1ProteinAnalysis.razor",
+      "FileKind": "component"
     },
     {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Layout/MainLayout.razor",
-      "TargetPath": "Components\\Layout\\MainLayout.razor",
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Counter.razor",
+      "TargetPath": "Components\\Pages\\Counter.razor",
       "FileKind": "component"
     },
     {
@@ -20665,13 +20605,73 @@
       "FileKind": "component"
     },
     {
-      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Home.razor",
-      "TargetPath": "Components\\Pages\\Home.razor",
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page2EpitopeGeneration.razor",
+      "TargetPath": "Components\\Pages\\Page2EpitopeGeneration.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Error.razor",
+      "TargetPath": "Components\\Pages\\Error.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Layout/MainLayout.razor",
+      "TargetPath": "Components\\Layout\\MainLayout.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page6ImmuneSimulation.razor",
+      "TargetPath": "Components\\Pages\\Page6ImmuneSimulation.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Layout/ReconnectModal.razor",
+      "TargetPath": "Components\\Layout\\ReconnectModal.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Weather.razor",
+      "TargetPath": "Components\\Pages\\Weather.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page5PopulationCoverage.razor",
+      "TargetPath": "Components\\Pages\\Page5PopulationCoverage.razor",
       "FileKind": "component"
     },
     {
       "FilePath": "/home/mkshahid/Downloads/voxel/Components/Routes.razor",
       "TargetPath": "Components\\Routes.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page3MhcFiltering.razor",
+      "TargetPath": "Components\\Pages\\Page3MhcFiltering.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Home.razor",
+      "TargetPath": "Components\\Pages\\Home.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Pages/Page4VaccineBuilder.razor",
+      "TargetPath": "Components\\Pages\\Page4VaccineBuilder.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/_Imports.razor",
+      "TargetPath": "Components\\_Imports.razor",
+      "FileKind": "componentImport"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Layout/NavMenu.razor",
+      "TargetPath": "Components\\Layout\\NavMenu.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "/home/mkshahid/Downloads/voxel/Components/Layout/Navbar.razor",
+      "TargetPath": "Components\\Layout\\Navbar.razor",
       "FileKind": "component"
     }
   ],

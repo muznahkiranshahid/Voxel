@@ -2,7 +2,8 @@
 @inject VaccineStateService StateService
 @inject IJSRuntime JS
 
-<div class="glass-panel" style="padding: 16px 24px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.85); border-radius: 18px;">
+<div class="glass-panel"
+    style="padding: 16px 24px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.85); border-radius: 18px;">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
         <div class="brand-title" style="cursor: pointer;" @onclick="() => SelectTab(1)">
             <span style="font-size: 2.2rem; line-height: 1;">🧬</span>
@@ -15,28 +16,33 @@
         </div>
 
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <!-- <div style="font-size: 0.8rem; background: rgba(124, 58, 237, 0.1); color: #7c3aed; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(124, 58, 237, 0.2);">
-                ⚡ ASP.NET Core 10 & Blazor
-            </div> -->
+            @* <div style="font-size: 0.8rem; background: rgba(124, 58, 237, 0.1); color: #7c3aed; padding: 6px 14px;
+            border-radius: 20px; font-weight: 700; border: 1px solid rgba(124, 58, 237, 0.2);">
+            ⚡ ASP.NET Core 10 & Blazor
+            </div> *@
 
             @if (StateService.AnalysisResult != null)
             {
-                @* <div style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.12); color: #047857; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.3); display: flex; align-items: center; gap: 6px;">
-                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
+                <div
+                    style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.12); color: #047857; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.3); display: flex; align-items: center; gap: 6px;">
+                    <span
+                        style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
                     <span>Target: @(Truncate(StateService.AnalysisResult.Header, 24))</span>
-                </div> *@
+                </div>
             }
 
             @if (StateService.FilteredEpitopes != null && StateService.FilteredEpitopes.Any())
             {
-                <div style="font-size: 0.8rem; background: rgba(2, 132, 199, 0.12); color: #0284c7; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(2, 132, 199, 0.3);">
+                <div
+                    style="font-size: 0.8rem; background: rgba(2, 132, 199, 0.12); color: #0284c7; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(2, 132, 199, 0.3);">
                     🎯 Candidates: @StateService.FilteredEpitopes.Count Epitopes
                 </div>
             }
 
             @if (StateService.ConstructResult != null)
             {
-                <div style="font-size: 0.8rem; background: rgba(139, 92, 246, 0.12); color: #6d28d9; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(139, 92, 246, 0.3);">
+                <div
+                    style="font-size: 0.8rem; background: rgba(139, 92, 246, 0.12); color: #6d28d9; padding: 6px 14px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(139, 92, 246, 0.3);">
                     🧩 Construct: @StateService.ConstructResult.SequenceLength aa
                 </div>
             }
