@@ -156,7 +156,9 @@ public class PopulationCoverageResult
 public class DockingRequest
 {
     public string ConstructSequence { get; set; } = string.Empty;
-    public string TargetReceptor { get; set; } = "TLR4 / MD-2 Complex"; // TLR4 / MD-2 Complex, HLA-A*02:01, HLA-DRB1*01:01
+    public string TargetReceptor { get; set; } = "TLR4 / MD-2 Complex (PDB: 3FXI)"; 
+    public int SearchExhaustiveness { get; set; } = 8; // 4=Fast, 8=Standard, 16=Exhaustive
+    public string DockingMode { get; set; } = "Active Site / Binding Groove"; // Active Site vs Blind Global
 }
 
 public class DockingResidueInteraction
@@ -165,16 +167,60 @@ public class DockingResidueInteraction
     public string VaccineResidue { get; set; } = string.Empty;
     public int ReceptorResidueNo { get; set; }
     public string ReceptorResidue { get; set; } = string.Empty;
-    public string InteractionType { get; set; } = "H-Bond"; // H-Bond, Salt Bridge, Hydrophobic, Ionic
+    public string InteractionType { get; set; } = "H-Bond"; // H-Bond, Salt Bridge, Hydrophobic, Ionic, Pi-Pi Stacking
     public double DistanceAngstrom { get; set; }
     public double EnergyScore { get; set; }
+    public string AtomDonorAcceptor { get; set; } = string.Empty; // e.g., "NZ -> OD1"
+}
+
+public class DockingEnergyDecomposition
+{
+    public double VanDerWaalsEnergy { get; set; } // kcal/mol
+    public double ElectrostaticEnergy { get; set; } // kcal/mol
+    public double HydrogenBondEnergy { get; set; } // kcal/mol
+    public double DesolvationFreeEnergy { get; set; } // kcal/mol
+    public double TorsionalEntropyPenalty { get; set; } // kcal/mol
+    public double TotalBindingEnergy => Math.Round(VanDerWaalsEnergy + ElectrostaticEnergy + HydrogenBondEnergy + DesolvationFreeEnergy + TorsionalEntropyPenalty, 2);
+}
+
+public class DockingPose
+{
+    public int PoseNumber { get; set; } = 1;
+    public double BindingEnergyG { get; set; } // kcal/mol
+    public double DissociationConstantKd { get; set; } // nM
+    public string KdFormatted { get; set; } = string.Empty;
+    public double RmsdFromBest { get; set; } // Å
+    public int HBondsCount { get; set; }
+    public int SaltBridgesCount { get; set; }
+    public int HydrophobicContactsCount { get; set; }
+    public double SurfaceAreaBuried { get; set; } // Å²
+    public int ClusterSize { get; set; } // Number of conformations in cluster
+    public DockingEnergyDecomposition EnergyDecomposition { get; set; } = new();
+    public List<DockingResidueInteraction> Interactions { get; set; } = new();
+    public List<Node3DAtom> Model3DAtoms { get; set; } = new();
+    public string PdbStructureData { get; set; } = string.Empty;
+}
+
+public class RamachandranPoint
+{
+    public int ResidueIndex { get; set; }
+    public string ResidueName { get; set; } = string.Empty;
+    public char AminoAcid { get; set; }
+    public double Phi { get; set; } // Dihedral phi angle (-180 to +180)
+    public double Psi { get; set; } // Dihedral psi angle (-180 to +180)
+    public string Region { get; set; } = "CoreFavored"; // CoreFavored, Allowed, Outlier
+    public string SecondaryStructureType { get; set; } = "AlphaHelix"; // AlphaHelix, BetaSheet, Loop
+    public string ColorHex { get; set; } = "#10b981";
 }
 
 public class DockingResult
 {
     public string ReceptorName { get; set; } = string.Empty;
+    public string ReceptorPdbId { get; set; } = "3FXI";
+    public string ReceptorDescription { get; set; } = string.Empty;
     public double BindingEnergyG { get; set; } // kcal/mol e.g. -14.8
     public double DissociationConstantKd { get; set; } // nM e.g. 1.25
+    public string KdFormatted { get; set; } = string.Empty;
     public int HBondsCount { get; set; }
     public int SaltBridgesCount { get; set; }
     public int HydrophobicContactsCount { get; set; }
@@ -183,6 +229,10 @@ public class DockingResult
     public double RamachandranAllowedPercent { get; set; }
     public double RamachandranOutlierPercent { get; set; }
     public double Rmsd { get; set; } // Å
+    public DockingEnergyDecomposition EnergyDecomposition { get; set; } = new();
+    public List<DockingPose> Poses { get; set; } = new();
+    public int SelectedPoseIndex { get; set; } = 0;
+    public List<RamachandranPoint> RamachandranPoints { get; set; } = new();
     public List<DockingResidueInteraction> TopInteractions { get; set; } = new();
     public string PdbStructureData { get; set; } = string.Empty;
     public List<Node3DAtom> Model3DAtoms { get; set; } = new();
@@ -195,9 +245,13 @@ public class Node3DAtom
     public double Y { get; set; }
     public double Z { get; set; }
     public string Element { get; set; } = "C";
+    public string AtomName { get; set; } = "CA";
     public string ColorHex { get; set; } = "#7c3aed";
     public string ResidueName { get; set; } = "ALA";
-    public string Chain { get; set; } = "A"; // A=Vaccine, B=Receptor
+    public int ResidueNumber { get; set; } = 1;
+    public string Chain { get; set; } = "A"; // A=Vaccine Construct, B/C/D=Receptor
+    public string StructureType { get; set; } = "Helix"; // Helix, Sheet, Loop, Receptor
+    public double BFactor { get; set; } = 20.0;
 }
 
 // Cleavage & TAP Transport Models

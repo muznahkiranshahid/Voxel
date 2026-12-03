@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("voxel")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ab5952536986805e601a48ecdb9281b0f2b4610")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+802c133f483766de1e7d3b07066942fb77d7f8b8")]
 [assembly: System.Reflection.AssemblyProductAttribute("voxel")]
 [assembly: System.Reflection.AssemblyTitleAttribute("voxel")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

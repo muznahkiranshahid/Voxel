@@ -7,4 +7,10 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="publish\**;publish/**" />
+    <Content Remove="publish\**;publish/**" />
+    <None Remove="publish\**;publish/**" />
+  </ItemGroup>
+
 </Project>
